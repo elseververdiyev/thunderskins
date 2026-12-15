@@ -37,7 +37,7 @@ await p.click(".mm-back");
 await p.evaluate(()=>reuse());await p.waitForFunction(()=>document.querySelector(".mm-snippet")?.textContent==="Hello 8");
 await p.hover(".subject");
 assert.equal(await p.getAttribute(".mm-trash","title"),"Move to Trash");
-await p.selectOption(".mm-tools select:nth-child(2)","ru");
+await p.selectOption(".mm-lang select","ru");
 assert.match(await p.textContent(".mm-toast"),/Перезапустите/);
 assert.equal(await p.locator(".mm-actions svg path").count(),4);
 assert.equal((await p.locator(".mm-trash").boundingBox()).width,36);

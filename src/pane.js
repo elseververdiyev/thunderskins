@@ -98,6 +98,7 @@ function mount(doc,ext,request){
   clock:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2",
   chat:"M4 4h16v13H9l-5 4zM8 9h8m-8 4h5",
   theme:"M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14Z",
+  language:"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3.6 9h16.8M3.6 15h16.8M12 3c-2.4 2.5-3.6 5.5-3.6 9s1.2 6.5 3.6 9m0-18c2.4 2.5 3.6 5.5 3.6 9s-1.2 6.5-3.6 9",
   close:"M6 6l12 12M18 6 6 18",minimize:"M5 12h14"
  };
  function glyph(name){
@@ -158,6 +159,9 @@ body.mm-icons{--folderPaneSplitter-width:72px!important}
 .card-layout:is(:hover,:focus-within):has(.mm-actions) :is(.date,.mm-day,.mm-tag){visibility:hidden}
 .mm-btn,.mm-select,#threadTree .mm-btn{background:transparent;color:var(--m-on-surface,CanvasText);border:none;border-radius:14px;padding:6px 9px!important;font:500 .9rem/1.25 "Segoe UI",sans-serif;cursor:pointer;transition:background .14s ease}
 .mm-select,.mm-btn:hover,#threadTree .mm-btn:hover{background-color:var(--m-surface-container-high,ButtonFace)}
+.mm-lang{display:inline-flex;align-items:center;gap:2px;padding-inline-start:9px;border-radius:14px;color:var(--m-on-surface-variant,CanvasText);background-color:var(--m-surface-container-high,ButtonFace)}
+.mm-lang svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.mm-lang .mm-select{background-color:transparent;padding-inline-start:4px!important}
 .mm-btn:focus-visible{outline:2px solid var(--m-primary,LinkText)}
 .mm-actions{gap:1px;padding:2px;border-radius:22px}
 #threadTree .mm-actions .mm-icon,.mm-box .mm-icon,.mm-tools .mm-icon,.mm-pins .mm-icon{
@@ -222,15 +226,18 @@ body.mm-icons{--folderPaneSplitter-width:72px!important}
  }
  const language=el("select","mm-select");
  language.title=t("language");language.setAttribute("aria-label",language.title);
- for(const [code,name] of [["auto",t("auto")],["az","Azərbaycan"],["en","English"],["ru","Русский"],["tr","Türkçe"]]){
+ const languageNames={az:"Azərbaycan",en:"English",ru:"Русский",tr:"Türkçe"};
+ for(const [code,name] of [["auto",t("auto")+" ("+languageNames[mmResolve("auto")]+")"],...Object.entries(languageNames)]){
   const option=el("option","",name);option.value=code;language.append(option);
  }
+ const languageBox=el("label","mm-lang");languageBox.title=language.title;
+ languageBox.append(glyph("language"),language);
  language.value=Services.prefs.getStringPref(mmPref,"auto");
  language.onchange=()=>{
   Services.prefs.setStringPref(mmPref,language.value);
   report(mmStrings[mmResolve(language.value)].restart);
  };
- tools.append(choose,language,icon("folders",t("folders"),()=>{
+ tools.append(choose,languageBox,icon("folders",t("folders"),()=>{
    if(w.paneLayout.folderPaneSplitter?.isCollapsed)w.paneLayout.folderPaneVisible=true;
    doc.body.classList.toggle("mm-icons");
   }),

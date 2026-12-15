@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Material Mail",
   "description": "__MSG_description__",
-  "version": "3.0.1",
+  "version": "3.0.2",
   "browser_specific_settings": {
     "gecko": {
       "id": "material-mail@local.invalid",
