@@ -1,0 +1,96 @@
+
+
+
+
+
+:root {
+  --spaces-icon-mail: url("../icons/mail.svg") !important;
+  --spaces-icon-address-book: url("../icons/contacts.svg") !important;
+  --spaces-icon-calendar: url("../icons/calendar_month.svg") !important;
+  --spaces-icon-tasks: url("../icons/task_alt.svg") !important;
+  --spaces-icon-chat: url("../icons/chat.svg") !important;
+  --spaces-icon-settings: url("../icons/settings.svg") !important;
+  --spaces-icon-collapse: url("../icons/left_panel_close.svg") !important;
+  --icon-mail: url("../icons/mail.svg") !important;
+  --icon-address-book: url("../icons/contacts.svg") !important;
+  --icon-calendar: url("../icons/calendar_month.svg") !important;
+  --icon-tasks: url("../icons/task_alt.svg") !important;
+  --icon-chat: url("../icons/chat.svg") !important;
+  --icon-settings: url("../icons/settings.svg") !important;
+  --icon-collapse: url("../icons/left_panel_close.svg") !important;
+}
+
+
+:root {
+  --icon-inbox: url("../icons/inbox.svg") !important;
+  --icon-draft: url("../icons/draft.svg") !important;
+  --icon-sent: url("../icons/send.svg") !important;
+  --icon-archive: url("../icons/archive.svg") !important;
+  --icon-spam: url("../icons/report.svg") !important;
+  --icon-trash: url("../icons/delete.svg") !important;
+  --icon-folder: url("../icons/folder.svg") !important;
+}
+
+
+:root {
+  --icon-reply: url("../icons/reply.svg") !important;
+  --icon-reply-all: url("../icons/reply_all.svg") !important;
+  --icon-forward: url("../icons/forward.svg") !important;
+  --icon-kebab: url("../icons/more_vert.svg") !important;
+  --icon-more: url("../icons/more_horiz.svg") !important;
+  --icon-star: url("../icons/star.svg") !important;
+  --icon-star-sm: url("../icons/star.svg") !important;
+}
+
+
+:root {
+  --icon-search: url("../icons/search.svg") !important;
+  --icon-new-mail: url("../icons/edit.svg") !important;
+  --icon-cloud-download: url("../icons/refresh.svg") !important;
+  --icon-nav-back: url("../icons/arrow_back.svg") !important;
+  --icon-nav-forward: url("../icons/arrow_forward.svg") !important;
+  --icon-print: url("../icons/print.svg") !important;
+  --icon-app-menu: url("../icons/menu.svg") !important;
+}
+
+
+:root {
+  --folder-pane-icon-new: url("../icons/edit.svg") !important;
+  --folder-pane-icon-more: url("../icons/more_horiz.svg") !important;
+  --folder-pane-icon-download: url("../icons/refresh.svg") !important;
+  --icon-filter: url("../icons/filter_list.svg") !important;
+  --icon-display-options: url("../icons/tune.svg") !important;
+}
+
+
+#folderTree li:not([data-has-error="true"]) > .container > .icon {
+  --icon-color: var(--g-icon) !important;
+}
+#folderTree li.selected:not([data-has-error="true"]) > .container > .icon {
+  --icon-color: var(--g-active-text) !important;
+}
+
+
+:root {
+  --icon-attachment: url("../icons/attach_file.svg") !important;
+  --icon-new-event: url("../icons/calendar_add_on.svg") !important;
+  --icon-new-task: url("../icons/add_task.svg") !important;
+  --icon-calendar-today: url("../icons/today.svg") !important;
+  --icon-pencil: url("../icons/edit.svg") !important;
+  --icon-close: url("../icons/close.svg") !important;
+  --icon-add: url("../icons/add.svg") !important;
+  --icon-tag: url("../icons/label.svg") !important;
+  --icon-file: url("../icons/drive_file_move.svg") !important;
+  --icon-eye: url("../icons/visibility.svg") !important;
+  --icon-unread: url("../icons/mark_email_unread.svg") !important;
+  --icon-nav-up: url("../icons/keyboard_arrow_up.svg") !important;
+  --icon-nav-down: url("../icons/keyboard_arrow_down.svg") !important;
+  --icon-quote: url("../icons/format_quote.svg") !important;
+  --icon-link: url("../icons/link.svg") !important;
+  --icon-new-address-book: url("../icons/library_add.svg") !important;
+  --icon-new-contact: url("../icons/person_add.svg") !important;
+  --icon-contact: url("../icons/person.svg") !important;
+  --icon-lock: url("../icons/lock.svg") !important;
+  --icon-spelling: url("../icons/spellcheck.svg") !important;
+  --icon-globe: url("../icons/language.svg") !important;
+}

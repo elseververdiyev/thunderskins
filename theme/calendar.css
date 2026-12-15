@@ -1,0 +1,100 @@
+/* =========================================================
+   Material tema — TƏQVİM VƏ TAPŞIRIQLAR
+   Seçicilər _tb_source\ (messenger.xhtml, calendar\skin) mənbəsindən.
+   Rənglərin çoxu tokens.css vasitəsilə artıq dəyişir.
+   ========================================================= */
+
+/* ---------- Yan panellər ---------- */
+#calSidebar,
+#today-pane-panel {
+  background-color: var(--m-background) !important;
+}
+
+/* ---------- Əsas görünüş sahəsi ---------- */
+#calendar-view-box {
+  background-color: var(--m-surface) !important;
+}
+
+/* ---------- Kiçik ay təqvimi ---------- */
+
+calendar-minimonth {
+  --mmMainBackground: var(--m-surface) !important;
+  --mmMainBorderColor: var(--m-divider) !important;
+  --mmMainBorderRadius: var(--m-shape-lg) !important;
+  --mmBoxBackground: var(--m-surface-container) !important;
+  --mmBoxBorderColor: transparent !important;
+  --mmDayBorderRadius: var(--m-shape-full) !important;
+  --mmDayColor: var(--m-on-surface) !important;
+  --mmDayOtherColor: var(--m-on-surface-muted) !important;
+  --mmDayTodayColor: var(--m-primary) !important;
+  --mmDayTodayBackground: var(--m-surface) !important;
+  --mmDayTodayBorderColor: var(--m-primary) !important;
+  --mmDaySelectedColor: var(--m-on-primary-container) !important;
+  --mmDaySelectedBackground: var(--m-primary-container) !important;
+  --mmDaySelectedBorderColor: transparent !important;
+  --mmDaySelectedTodayBackground: var(--m-primary-container) !important;
+  --mmDaySelectedTodayBorderColor: var(--m-primary) !important;
+}
+
+/* G?n?n v?ziyy?tini Thunderbird se?ir. H?ft?sonu v? se?im bir-birini ?rtm?r. */
+:root {
+  --viewBorderColor: var(--m-divider) !important;
+  --viewCalendarHeaderBackground: var(--m-surface-container) !important;
+  --viewWeekendBackground: var(--m-surface-container-low) !important;
+  --viewMonthOtherBackground: var(--m-surface-container) !important;
+  --viewTodayBackground: color-mix(in srgb, var(--m-primary) 7%, var(--m-surface)) !important;
+  --viewTodayLabelBackground: var(--m-primary) !important;
+  --viewTodayLabelColor: var(--m-on-primary) !important;
+  --viewDayBoxSelectedBackground: var(--m-primary-container) !important;
+  --viewDayBoxOtherSelectedBackground: var(--m-primary-container) !important;
+  --viewDayBoxOffSelectedBackground: var(--m-primary-container) !important;
+  --viewMonthDayBoxSelectedColor: var(--m-on-primary-container) !important;
+}
+
+.calview-toggle {
+  --calendar-view-toggle-background: var(--m-surface-container) !important;
+  --calendar-view-toggle-hover-background: var(--m-surface-container-highest) !important;
+  --calendar-view-toggle-selected-background: var(--m-primary-container) !important;
+  --calendar-view-toggle-selected-hover-background: var(--m-row-selected) !important;
+  --calendar-view-toggle-shadow-color: transparent !important;
+}
+
+.calview-toggle,
+button.calview-toggle-item {
+  border-radius: var(--m-shape-full) !important;
+}
+
+button.calview-toggle-item[aria-selected="true"] {
+  color: var(--m-on-primary-container) !important;
+  font-weight: 600 !important;
+}
+
+calendar-event-box,
+.calendar-month-day-box-list-item {
+  border-radius: var(--m-shape-xs) !important;
+}
+
+.calendar-color-box {
+  border-radius: var(--m-shape-full) !important;
+}
+
+#calendar-task-details-container,
+#calendar-task-details-description-wrapper {
+  background-color: var(--m-surface) !important;
+  border-color: var(--m-divider) !important;
+}
+
+#calendar-task-details-title {
+  color: var(--m-on-surface) !important;
+  font-weight: 600 !important;
+}
+
+#calendar-add-task-button:not([disabled]) {
+  border-radius: var(--m-shape-full) !important;
+  background-color: var(--m-primary) !important;
+  color: var(--m-on-primary) !important;
+}
+
+#calendar-add-task-button:not([disabled]):hover {
+  box-shadow: var(--m-elev-1) !important;
+}

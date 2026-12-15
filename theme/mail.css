@@ -1,0 +1,379 @@
+/* =========================================================
+   Material tema — POÇT (əsas pəncərə, about:3pane, about:message)
+   Gmail v3 qaydaları; rənglər tokens.css-dəki --g-* ləqəblərindən gəlir.
+   Bütün seçicilər _tb_source\ mənbəsindən yoxlanıb.
+   ========================================================= */
+
+
+/* ---------- Ümumi fon: yuxarı zolaq və tablar ---------- */
+#navigation-toolbox,
+#unifiedToolbarContainer,
+#unifiedToolbar,
+#tabs-toolbar {
+  background-color: var(--g-bg) !important;
+}
+
+/* ---------- Yuxarı axtarış zolağı: yuvarlaq pill, çərçivəsiz ----------
+   Daxili <input> Shadow DOM-dadır və ::part() yoxdur. Ona görə komponentin
+   özünün qəbul etdiyi CSS dəyişənləri ilə stil verilir. */
+global-search-bar {
+  --search-bar-background: var(--g-search) !important;
+  --search-bar-focus-background: var(--g-surface) !important;
+  --search-bar-border-color: var(--g-transparent) !important;
+  --search-bar-color: var(--g-text) !important;
+  --search-field-placeholder: var(--g-muted) !important;
+  --button-border-radius: var(--g-radius-pill) !important;
+  --search-padding: 8px !important;
+  border-radius: var(--g-radius-pill) !important;
+}
+/* Fokusda Gmail kimi ağ fon + kölgə */
+global-search-bar:focus-within {
+  box-shadow: var(--g-shadow-1) !important;
+}
+
+/* ---------- "Yeni ileti" düyməsi: Gmail "Compose" ----------
+   Yuxarı zolaqdakı düymə və qovluq panelinin başlığındakı düymə. */
+#unifiedToolbarContent li.write-message > .unified-toolbar-button,
+#folderPaneWriteMessage {
+  background-color: var(--g-compose) !important;
+  color: var(--g-compose-text) !important;
+  border-color: var(--g-transparent) !important;
+  border-radius: var(--g-radius-compose) !important;
+  box-shadow: var(--g-shadow-1) !important;
+  font-weight: 500 !important;
+}
+/* Yuxarı zolaqdakı düymədə ikon ayrıca <img>-dir, padding birbaşa verilir */
+#unifiedToolbarContent li.write-message > .unified-toolbar-button {
+  padding-block: 8px !important;
+  padding-inline: 14px 20px !important;
+}
+/* Qovluq panelindəki düymədə ikon background-image-dir və yeri
+   --button-padding-dən hesablanır; padding-i birbaşa vermək ikonu yazının
+   üstünə salır, ona görə yalnız dəyişən dəyişdirilir */
+#folderPaneWriteMessage {
+  --button-padding: 9px !important;
+}
+#unifiedToolbarContent li.write-message > .unified-toolbar-button:not([disabled]):hover,
+#folderPaneWriteMessage:not([disabled]):hover {
+  background-color: var(--g-compose) !important;
+  box-shadow: var(--g-shadow-2) !important;
+}
+#unifiedToolbarContent li.write-message > .unified-toolbar-button:not([disabled]):hover:active,
+#folderPaneWriteMessage:not([disabled]):hover:active {
+  box-shadow: var(--g-shadow-1) !important;
+}
+
+/* ---------- Sol ikon paneli (spaces toolbar): nazik və yüngül ----------
+   En --spaces-padding-dən hesablanır, ona görə pəncərə məzmunu özü uyğunlaşır. */
+:root {
+  --spaces-padding: 4px !important;
+  --spaces-gap: 10px !important;
+  --spaces-container-gap: 10px !important;
+  --spaces-bg-color: var(--g-bg) !important;
+  --spaces-bg-image: none !important;
+  --spaces-button-text-color: var(--g-icon) !important;
+  --spaces-button-active-bg-color: var(--g-active) !important;
+  --spaces-button-active-text-color: var(--g-active-text) !important;
+}
+#spacesToolbar {
+  border-inline-end-color: var(--g-transparent) !important;
+}
+#spacesToolbar .spaces-toolbar-button {
+  border-radius: var(--g-radius-pill) !important;
+}
+#spacesToolbar .spaces-toolbar-button:hover:not(.current) {
+  background-color: var(--g-hover) !important;
+}
+
+/* ---------- Panel ayırıcıları (splitter): nazik və açıq ---------- */
+#folderPaneSplitter,
+#messagePaneSplitter {
+  border-color: var(--g-splitter) !important;
+}
+#folderPaneSplitter:hover,
+#messagePaneSplitter:hover {
+  border-color: var(--g-active) !important;
+}
+
+/* ---------- Sol panel: qovluqlar ---------- */
+#folderPane,
+#folderTree,
+#folderPaneHeaderBar {
+  background-color: var(--g-bg) !important;
+  color: var(--g-text) !important;
+}
+
+/* Hər qovluq sətri: sağ tərəfi yuvarlaq "pill" */
+#folderTree li > .container {
+  border-start-end-radius: var(--m-shape-full) !important;
+  border-end-end-radius: var(--m-shape-full) !important;
+  margin-inline-end: 12px !important;
+  min-block-size: var(--m-folder-height, 32px) !important;
+}
+
+#folderTree li > .container:hover {
+  background-color: var(--g-hover) !important;
+}
+
+/* Seçilmiş qovluq: Gmail-in açıq mavi pill-i */
+#folderTree li.selected > .container {
+  background-color: var(--g-active) !important;
+  color: var(--g-active-text) !important;
+  font-weight: 600 !important;
+  border-color: var(--g-transparent) !important;
+}
+
+/* Oxunmamış sayı: fonsuz, qalın rəqəm (Gmail kimi) */
+#folderTree .unread-count {
+  background: var(--g-transparent) !important;
+  color: var(--g-text) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+/* Hesab başlıqları: qalın deyil, boz, sakit ikon */
+#folderTree li[data-server-type] > .container > .name {
+  font-weight: 500 !important;
+  color: var(--g-muted) !important;
+}
+#folderTree li[data-server-type] > .container > .icon {
+  opacity: 0.7 !important;
+}
+#folderTree li[data-server-type].selected > .container > .name {
+  color: var(--g-active-text) !important;
+}
+
+/* Rejim başlıqları ("Tüm klasörler" və s.): kiçik, boz, ayırıcı xətsiz */
+#folderTree > li > .mode-container {
+  border-block-start-color: var(--g-transparent) !important;
+}
+#folderTree > li > .mode-container > .mode-name {
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  color: var(--g-muted) !important;
+}
+
+/* ---------- Məktub siyahısının başlıq zolağı ---------- */
+#threadPane,
+#threadPaneHeaderBar {
+  background-color: var(--g-bg) !important;
+  color: var(--g-text) !important;
+}
+
+/* ---------- Ulduz: işarələnəndə sarı (kart, cədvəl, xülasə) ---------- */
+:root {
+  --thread-pane-flag-fill: var(--g-star) !important;
+  --thread-pane-flag-stroke: var(--g-star) !important;
+}
+#threadTree tr[data-properties~="flagged"] .button-star,
+#threadTree tr[data-properties~="flagged"] .tree-view-row-flag > .tree-button-flag > img {
+  fill: var(--g-star) !important;
+  stroke: var(--g-star) !important;
+  opacity: 1 !important;
+}
+
+/* ---------- Məktub siyahısı: Kart görünüşü ---------- */
+/* Arxa fon Gmail-in boz-mavi fonu olsun ki, ağ (oxunmamış) kartlar seçilsin */
+#threadTree[rows="thread-card"] {
+  --tree-view-bg: var(--g-bg) !important;
+  background-color: var(--g-bg) !important;
+}
+
+/* Kart: çərçivəsiz, yuvarlaq, oxunmuşlar boz-mavi */
+#threadTree .card-layout > td > .card-container {
+  background-color: var(--g-read-row) !important;
+  border-color: var(--g-transparent) !important;
+  border-radius: var(--g-radius-card) !important;
+  box-shadow: none !important;
+  color: var(--g-text) !important;
+}
+
+/* Oxunmuş kart: göndərən adı qalın deyil (fərq yalnız oxunmamışda olsun) */
+#threadTree .card-layout:not([data-properties~="unread"]) .sender {
+  font-weight: 400 !important;
+}
+
+/* Oxunmamış kart: ağ fon + qalın yazı */
+#threadTree .card-layout[data-properties~="unread"] > td > .card-container {
+  background-color: var(--g-surface) !important;
+}
+#threadTree .card-layout[data-properties~="unread"] :is(.sender, .subject) {
+  font-weight: 600 !important;
+  color: var(--g-text) !important;
+}
+
+/* Oxunmamış məktubun nöqtəsi və yeni məktubun ulduzu görünür. */
+#threadTree .card-layout:hover > td > .card-container {
+  box-shadow: var(--g-shadow-1) !important;
+}
+
+/* Seçilmiş kart */
+#threadTree .card-layout.selected > td > .card-container {
+  background-color: var(--g-selected) !important;
+  color: var(--g-text) !important;
+}
+
+/* Klaviatura ilə gəzəndə cari (seçilməmiş) kartın nazik çərçivəsi */
+#threadTree:focus-within .card-layout.current:not(.selected) > td > .card-container {
+  border-color: var(--g-focus) !important;
+}
+
+/* ---------- Məktub siyahısı: Cədvəl görünüşü (ehtiyat üçün) ----------
+   Qeyd: alt xətt border ilə yox, inset kölgə ilə çəkilir ki,
+   sətir hündürlüyü dəyişməsin. */
+#threadTree[rows="thread-row"] {
+  --tree-view-bg: var(--g-surface) !important;
+  background-color: var(--g-surface) !important;
+}
+
+#threadTree tr.table-layout {
+  background-color: var(--g-read-row) !important;
+  color: var(--g-text) !important;
+  box-shadow: var(--g-row-line) !important;
+}
+
+#threadTree tr.table-layout[data-properties~="unread"] {
+  background-color: var(--g-surface) !important;
+}
+#threadTree tr.table-layout[data-properties~="unread"] td {
+  font-weight: 700 !important;
+  color: var(--g-text) !important;
+}
+
+#threadTree tr.table-layout:hover {
+  background-color: var(--g-hover) !important;
+}
+
+#threadTree tr.table-layout.selected {
+  background-color: var(--g-selected) !important;
+  color: var(--g-text) !important;
+}
+#threadTree tr.table-layout.selected td {
+  color: var(--g-text) !important;
+}
+
+/* ---------- Oxuma paneli: fon ---------- */
+#messagepanebox,
+#messageHeader {
+  background-color: var(--g-surface) !important;
+  color: var(--g-text) !important;
+}
+
+/* ---------- Oxuma paneli: başlıq (mövzu, göndərən, tarix) ---------- */
+#messageHeader {
+  padding-inline: 16px !important;
+  padding-block: 12px 8px !important;
+}
+
+/* Mövzu: Gmail kimi böyük, normal qalınlıq */
+#expandedsubjectBox {
+  font-weight: 400 !important;
+  color: var(--g-text) !important;
+}
+
+/* Göndərən: ad qalın, ünvan boz */
+#expandedfromBox .recipient-multi-line-name,
+#expandedfromBox .recipient-single-line {
+  font-weight: 700 !important;
+  color: var(--g-text) !important;
+}
+#expandedfromBox .recipient-multi-line-address {
+  color: var(--g-muted) !important;
+}
+
+/* Tarix və digər sətirlər boz */
+#dateLabel,
+#messageHeader .row-heading {
+  color: var(--g-muted) !important;
+}
+
+/* ---------- Oxuma paneli: Yanıtla / İlet / Arşivle / Sil düymələri ----------
+   Çərçivəsiz, şəffaf, hover-də yuvarlaq boz fon. */
+#header-view-toolbar .message-header-view-button {
+  background-color: var(--g-transparent) !important;
+  border-color: var(--g-transparent) !important;
+  box-shadow: none !important;
+  border-radius: var(--g-radius-pill) !important;
+  color: var(--g-icon) !important;
+}
+/* Açılan menyulu düymənin (Hamısını yanıtla) daxili hissələri şəffaf olsun,
+   hover fonunu xarici pill göstərsin */
+#header-view-toolbar .message-header-view-button > :is(.toolbarbutton-menubutton-button, .toolbarbutton-menubutton-dropmarker) {
+  background-color: var(--g-transparent) !important;
+  border-color: var(--g-transparent) !important;
+  box-shadow: none !important;
+}
+#header-view-toolbar .message-header-view-button:not([disabled]):hover {
+  background-color: var(--g-hover) !important;
+}
+#header-view-toolbar .message-header-view-button:not([disabled]):is([open], :hover:active) {
+  background-color: var(--g-active) !important;
+}
+
+/* Başlıqdakı ulduz: yuvarlaq hover, işarələnəndə sarı */
+#starMessageButton {
+  border-radius: var(--g-radius-pill) !important;
+}
+#starMessageButton:hover {
+  background-color: var(--g-hover) !important;
+}
+#starMessageButton.flagged {
+  fill: var(--g-star) !important;
+  stroke: var(--g-star) !important;
+}
+
+:root[uidensity="compact"] {
+  --m-folder-height: 26px;
+}
+
+:root[uidensity="touch"] {
+  --m-folder-height: 38px;
+}
+
+#threadPaneFolderName {
+  font-size: 1.125rem !important;
+  font-weight: 600 !important;
+}
+
+#threadPaneFolderCount,
+#threadPaneSelectedCount {
+  margin-inline-start: 5px !important;
+  padding-inline: 7px !important;
+  font-variant-numeric: tabular-nums;
+  border-radius: var(--m-shape-full) !important;
+  background-color: var(--m-surface-container-high) !important;
+  color: var(--m-on-surface-variant) !important;
+}
+
+#threadPaneSelectedCount {
+  background-color: var(--m-primary-container) !important;
+  color: var(--m-on-primary-container) !important;
+}
+
+#threadTree .card-layout {
+  --unread-indicator-fill: var(--m-primary) !important;
+  --unread-indicator-stroke: var(--m-primary) !important;
+}
+
+#threadTree .card-layout[data-properties~="junk"] > td > .card-container {
+  border-inline-start-color: var(--m-error) !important;
+}
+
+#threadTree .card-layout .date {
+  font-variant-numeric: tabular-nums;
+  color: var(--m-on-surface-muted) !important;
+}
+
+#threadTree .card-layout.selected .date {
+  color: var(--m-on-secondary-container) !important;
+}
+
+#attachmentBar {
+  background-color: var(--m-surface-container) !important;
+  color: var(--m-on-surface) !important;
+}
+
+#attachmentView,
+#attachmentList {
+  border-block-start-color: var(--m-divider) !important;
+}

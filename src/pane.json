@@ -1,0 +1,31 @@
+[
+  {
+    "namespace": "materialPane",
+    "events": [
+      {
+        "name": "onCommand",
+        "type": "function",
+        "parameters": [
+          {
+            "name": "request",
+            "type": "any"
+          }
+        ],
+        "returns": {
+          "type": "any"
+        }
+      }
+    ],
+    "functions": [
+      {
+        "name": "getLanguage",
+        "type": "function",
+        "async": true,
+        "parameters": [],
+        "returns": {
+          "type": "string"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,167 @@
+/* =========================================================
+   Material tema — ÜMUMİ KOMPONENTLƏR (bütün pəncərələr)
+   Düymə rəngləri, radiuslar və səthlər tokens.css-dən gəlir;
+   burada yalnız dəyişənlərlə edilə bilməyənlər var.
+   ========================================================= */
+
+/* ---------- Şrift: hər yerdə eyni ----------
+   İstisnalar: monospace sahələr və pəncərə düymələri (.titlebar-button
+   simvollarını "Segoe Fluent Icons" ikon şriftindən götürür). */
+:root,
+:root :not(pre, code, kbd, samp, tt, pre *, code *,
+           .monospace, .monospace *, [class*="monospace"], [class*="monospace"] *,
+           .titlebar-button, .titlebar-button *) {
+  font-family: var(--m-font) !important;
+}
+
+/* ---------- Scrollbar-lar: nazik və yüngül ---------- */
+:root {
+  scrollbar-color: var(--m-outline-variant) var(--m-transparent) !important;
+}
+:root * {
+  scrollbar-width: thin !important;
+}
+
+/* ---------- Düymələr: Material yazı üslubu ---------- */
+.button,
+button.button-primary,
+.dialog-button {
+  font-weight: 500 !important;
+}
+
+/* ---------- Menyular və açılan panellər ----------
+   Bu dəyişənlər toolkit-də menupopup/panel üzərində təyin olunur,
+   ona görə :root-da yox, burada dəyişdirilir. */
+menupopup,
+panel {
+  --panel-background-color: var(--m-surface-container) !important;
+  --panel-border-color: var(--m-transparent) !important;
+  --panel-border-radius: var(--m-shape-md) !important;
+  --panel-box-shadow: var(--m-elev-2) !important;
+  --menuitem-border-radius: var(--m-shape-sm) !important;
+  --menuitem-margin: 0 6px !important;
+  --menuitem-padding-inline: 12px !important;
+}
+
+/* Menyu bəndi: hover-də yumşaq fon */
+menupopup menuitem[_moz-menuactive]:not([disabled]),
+menupopup menu[_moz-menuactive]:not([disabled]) {
+  background-color: var(--m-surface-container-highest) !important;
+  color: var(--m-on-surface) !important;
+}
+menupopup menuitem[disabled][_moz-menuactive],
+menupopup menu[disabled][_moz-menuactive] {
+  background-color: var(--m-transparent) !important;
+}
+
+/* Ayırıcı xətlər */
+menupopup menuseparator {
+  border-color: var(--m-divider) !important;
+}
+
+/* ---------- Tooltip: Material "plain tooltip" ---------- */
+tooltip {
+  appearance: none !important;
+  background-color: var(--m-inverse-surface) !important;
+  color: var(--m-inverse-on-surface) !important;
+  border: none !important;
+  border-radius: var(--m-shape-xs) !important;
+  padding: 4px 8px !important;
+}
+
+/* ---------- Tablar (yuxarıdakı vərəqlər) ---------- */
+#tabmail-tabs .tabmail-tab {
+  border-radius: var(--m-shape-md) var(--m-shape-md) 0 0 !important;
+}
+#tabmail-tabs .tabmail-tab[selected] {
+  box-shadow: none !important;
+}
+#tabmail-tabs .tabmail-tab .tab-background {
+  border-radius: var(--m-shape-md) var(--m-shape-md) 0 0 !important;
+}
+#tabmail-tabs .tabmail-tab[selected] .tab-background {
+  background-color: var(--m-primary-container) !important;
+}
+#tabmail-tabs .tabmail-tab:not([selected]):hover .tab-background {
+  background-color: var(--m-surface-container-high) !important;
+}
+
+/* ---------- Mətn sahələri: fokusda Material mavi çərçivə ---------- */
+input:is([type="text"], [type="search"], [type="email"], [type="url"], [type="number"], [type="password"]):focus-visible,
+textarea:focus-visible {
+  outline-color: var(--m-primary) !important;
+}
+
+/* ---------- Bütün panel ayırıcıları (splitter) ---------- */
+hr[is="pane-splitter"] {
+  border-color: var(--m-divider-soft) !important;
+}
+hr[is="pane-splitter"]:hover {
+  border-color: var(--m-primary-container) !important;
+}
+
+/* ---------- Dialoqlar ---------- */
+dialog {
+  background-color: var(--m-surface) !important;
+  color: var(--m-on-surface) !important;
+}
+
+#tabs-toolbar {
+  --tabs-toolbar-box-shadow: none !important;
+  --tabline-color: var(--m-primary) !important;
+}
+
+#tabmail-tabs .tabmail-tab[selected] .tab-content {
+  color: var(--m-on-primary-container) !important;
+  font-weight: 600 !important;
+}
+
+#tabmail-tabs .tab-line[selected] {
+  margin-inline: 16px !important;
+}
+
+#status-bar {
+  background-color: var(--m-background) !important;
+  color: var(--m-on-surface-variant) !important;
+  border-block-start-color: var(--m-divider) !important;
+}
+
+/* Klaviatura fokusunu s?tir daxilind? saxla. */
+:is(#books, #folderTree, #accounttree):focus-visible li.selected > :is(.container, .bookRow-container, .listRow-container),
+:is(#cards, #threadTree):focus-visible tr.current.card-layout > td > .card-container,
+:is(#cards, #threadTree):focus-visible tr.current.table-layout {
+  outline: 2px solid var(--m-primary) !important;
+  outline-offset: -2px !important;
+}
+
+/* Oxu v? yazma p?nc?r?l?rind? qo?malar */
+:is(#attachmentBucket, #attachmentList) .attachmentItem:not(.notfound) {
+  border-radius: var(--m-shape-sm) !important;
+  border-color: var(--m-divider) !important;
+  background-color: var(--m-surface-container-low) !important;
+  color: var(--m-on-surface) !important;
+}
+
+:is(#attachmentBucket, #attachmentList) .attachmentItem:not(.notfound):hover {
+  background-color: var(--m-surface-container-high) !important;
+}
+
+:is(#attachmentBucket, #attachmentList) .attachmentItem:not(.notfound)[selected] {
+  border-color: var(--m-primary) !important;
+  background-color: var(--m-primary-container) !important;
+  color: var(--m-on-primary-container) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #spacesToolbar .spaces-toolbar-button,
+  #folderTree li > .container,
+  #folderPaneWriteMessage,
+  #header-view-toolbar .message-header-view-button,
+  #tabmail-tabs .tab-background,
+  #quick-filter-bar button[is="toggle-button"],
+  #gloda-facet-view .message,
+  #pref-category-box .category,
+  #button-send {
+    transition: var(--m-state-transition) !important;
+  }
+}

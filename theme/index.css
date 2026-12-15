@@ -1,0 +1,15 @@
+/* =========================================================
+   Material tema — giriş faylı
+   Sıra vacibdir: əvvəl tokenlər, sonra ümumi komponentlər,
+   sonra bölmələr. Bir bölməni söndürmək üçün sətrini şərhə alın.
+   ========================================================= */
+@import url("tokens.css");
+@import url("components.css");
+@import url("mail.css");
+@import url("icons.css");
+@import url("compose.css");
+@import url("addressbook.css");
+@import url("calendar.css");
+@import url("search.css");
+@import url("workspace.css");
+@import url("reader.css");

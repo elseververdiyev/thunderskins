@@ -1,0 +1,85 @@
+{
+  "manifest_version": 2,
+  "name": "Material Mail",
+  "description": "__MSG_description__",
+  "version": "3.0.0",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "material-mail@local.invalid",
+      "strict_min_version": "162.0"
+    }
+  },
+  "permissions": [
+    "accountsRead",
+    "messagesRead",
+    "messagesMove",
+    "messagesUpdate",
+    "compose",
+    "storage",
+    "tabs"
+  ],
+  "experiment_apis": {
+    "materialPane": {
+      "schema": "pane.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "materialPane"
+          ]
+        ],
+        "script": "pane.js",
+        "events": [
+          "startup"
+        ]
+      }
+    },
+    "inboxCategories": {
+      "schema": "categories.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "inboxCategories"
+          ]
+        ],
+        "events": [
+          "startup"
+        ],
+        "script": "categories.js"
+      }
+    },
+    "contactPhotos": {
+      "schema": "photos.json",
+      "parent": {
+        "scopes": [
+          "addon_parent"
+        ],
+        "paths": [
+          [
+            "contactPhotos"
+          ]
+        ],
+        "events": [
+          "startup"
+        ],
+        "script": "photos.js"
+      }
+    }
+  },
+  "icons": {
+    "48": "mail.svg"
+  },
+  "background": {
+    "scripts": [
+      "background.js",
+      "actions.js"
+    ],
+    "persistent": true
+  },
+  "default_locale": "en"
+}

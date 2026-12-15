@@ -1,0 +1,86 @@
+/* Axtarış sahələrinin daxilindəki input Shadow DOM vasitəsilə rəng alır. */
+search-bar:is(#qfb-qs-textbox, #searchInput) {
+  --search-bar-color: var(--m-on-surface) !important;
+  --search-bar-background: var(--m-surface-container-high) !important;
+  --search-bar-focus-background: var(--m-surface) !important;
+  --search-bar-border-color: transparent !important;
+  --button-border-radius: var(--m-shape-full) !important;
+  border-radius: var(--m-shape-full) !important;
+}
+
+search-bar:is(#qfb-qs-textbox, #searchInput):focus-within {
+  box-shadow: var(--m-elev-1) !important;
+}
+
+/* Dar paneldə Thunderbird filtrləri özü menyuya yığır. */
+#quick-filter-bar {
+  background-color: var(--m-background) !important;
+  border-block-end-color: var(--m-divider) !important;
+}
+
+#quick-filter-bar button[is="toggle-button"]:not(.qfb-tag-button),
+#threadPaneQuickFilterButton {
+  border-radius: var(--m-shape-sm) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+
+#quick-filter-bar button[is="toggle-button"]:not(.qfb-tag-button):enabled[aria-pressed="false"] {
+  background-color: var(--m-surface-container) !important;
+  color: var(--m-on-surface-variant) !important;
+}
+
+#quick-filter-bar button[is="toggle-button"]:not(.qfb-tag-button):enabled[aria-pressed="false"]:hover {
+  background-color: var(--m-surface-container-highest) !important;
+}
+
+#quick-filter-bar button[is="toggle-button"]:not(.qfb-tag-button)[aria-pressed="true"],
+#threadPaneQuickFilterButton[aria-pressed="true"] {
+  background-color: var(--m-primary-container) !important;
+  color: var(--m-on-primary-container) !important;
+  font-weight: 600 !important;
+}
+
+#qfb-results-label {
+  color: var(--m-primary) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ümumi axtarışın vaxt diaqramı və nəticələri */
+#gloda-facet-view {
+  --linkColor: var(--m-primary) !important;
+  --dateColor: var(--m-surface-container-high) !important;
+  --dateTextColor: var(--m-on-surface) !important;
+  background-color: var(--m-background) !important;
+}
+
+#gloda-facet-view .message {
+  margin-block: 6px !important;
+  padding: 12px 16px !important;
+  border: 1px solid transparent !important;
+  border-radius: var(--m-shape-md) !important;
+  background-color: var(--m-surface) !important;
+  font-size: 1rem !important;
+}
+
+#gloda-facet-view .message[unread="true"] {
+  border-inline-start-color: var(--m-primary) !important;
+}
+
+#gloda-facet-view .message[unread="true"] .message-subject {
+  font-weight: 600 !important;
+}
+
+#gloda-facet-view .message:hover {
+  box-shadow: var(--m-elev-1) !important;
+}
+
+#gloda-facet-view .message:focus-visible {
+  outline: 2px solid var(--m-primary) !important;
+  outline-offset: -2px !important;
+}
+
+#gloda-facet-view .message-body {
+  color: var(--m-on-surface-variant) !important;
+  line-height: 1.45 !important;
+}

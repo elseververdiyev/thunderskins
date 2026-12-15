@@ -1,0 +1,206 @@
+/* =========================================================
+   Material tema — TOKENLƏR
+   1) --m-*  : Material 3 dizayn tokenləri (Gmail mavi palitrası).
+              Hər rəng light-dark(açıq, tünd) ilə yazılıb: Thunderbird
+              tünd temaya keçəndə hər şey avtomatik dəyişir.
+   2) --g-*  : poçt faylı (mail.css) üçün qısa ləqəblər.
+   3) Thunderbird-in öz dəyişənləri (--color-surface-*, --button-* ...)
+      Material tokenlərinə bağlanır: bütün pəncərələr birdən dəyişir.
+   Rəngləri dəyişmək istəsəniz, YALNIZ bu fayla toxunun.
+   ========================================================= */
+
+/* ---------- 1. Material 3 tokenləri ---------- */
+:root {
+  /* Əsas (primary) */
+  --m-state-transition: background-color 140ms ease-out, box-shadow 140ms ease-out, border-color 140ms ease-out;
+  --m-primary: light-dark(#0b57d0, #a8c7fa);
+  --m-on-primary: light-dark(#ffffff, #062e6f);
+  --m-primary-container: light-dark(#d3e3fd, #0842a0);
+  --m-on-primary-container: light-dark(#041e49, #d3e3fd);
+
+  /* İkinci dərəcəli (Compose düyməsi, aktiv elementlər) */
+  --m-secondary-container: light-dark(#c2e7ff, #004a77);
+  --m-on-secondary-container: light-dark(#001d35, #c2e7ff);
+
+  /* Səthlər */
+  --m-background: light-dark(#f6f8fc, #131314);
+  --m-surface: light-dark(#ffffff, #1e1f20);
+  --m-surface-container-low: light-dark(#f8fafd, #1b1b1b);
+  --m-surface-container: light-dark(#f0f4f9, #232427);
+  --m-surface-container-high: light-dark(#e9eef6, #282a2c);
+  --m-surface-container-highest: light-dark(#dde3ea, #333537);
+  --m-pressed: light-dark(#d3dbe5, #3c3f41);
+  --m-row-read: light-dark(#f2f6fc, #1b1b1b);
+  --m-row-selected: light-dark(#c2dbff, #004a77);
+
+  /* Yazı və xətlər */
+  --m-on-surface: light-dark(#1f1f1f, #e3e3e3);
+  --m-on-surface-variant: light-dark(#444746, #c4c7c5);
+  --m-on-surface-muted: light-dark(#5e5e5e, #a8abaf);
+  --m-outline: light-dark(#747775, #8e918f);
+  --m-outline-variant: light-dark(#c4c7c5, #444746);
+  --m-divider: light-dark(#e1e5ea, #3c4043);
+  --m-divider-soft: light-dark(#edf0f5, #2a2b2d);
+
+  /* Ters səth (tooltip) */
+  --m-inverse-surface: light-dark(#303030, #e3e3e3);
+  --m-inverse-on-surface: light-dark(#f2f2f2, #303030);
+
+  /* Vəziyyət rəngləri */
+  --m-error: light-dark(#b3261e, #f2b8b5);
+  --m-star: light-dark(#f4b400, #fdd663);
+  --m-transparent: transparent;
+
+  /* Kölgələr (elevation) */
+  --m-elev-1:
+    0 1px 2px rgba(60, 64, 67, 0.3),
+    0 1px 3px 1px rgba(60, 64, 67, 0.15);
+  --m-elev-2:
+    0 1px 3px rgba(60, 64, 67, 0.3),
+    0 4px 8px 3px rgba(60, 64, 67, 0.15);
+  --m-elev-3:
+    0 4px 8px 3px rgba(60, 64, 67, 0.15),
+    0 1px 3px rgba(60, 64, 67, 0.3);
+
+  /* Formalar (radius) */
+  --m-shape-xs: 4px;
+  --m-shape-sm: 8px;
+  --m-shape-md: 12px;
+  --m-shape-lg: 16px;
+  --m-shape-xl: 28px;
+  --m-shape-full: 999px;
+
+  /* Şrift */
+  --m-font: "Google Sans", Roboto, "Segoe UI Variable Text", "Segoe UI", sans-serif;
+}
+
+/* Tünd temada kölgələr daha tünd olmalıdır */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --m-elev-1: 0 1px 2px rgba(0, 0, 0, 0.6), 0 1px 3px 1px rgba(0, 0, 0, 0.3);
+    --m-elev-2: 0 1px 3px rgba(0, 0, 0, 0.6), 0 4px 8px 3px rgba(0, 0, 0, 0.3);
+    --m-elev-3: 0 4px 8px 3px rgba(0, 0, 0, 0.3), 0 1px 3px rgba(0, 0, 0, 0.6);
+  }
+}
+
+/* ---------- 2. Poçt faylı üçün ləqəblər (--g-*) ---------- */
+:root {
+  --g-bg: var(--m-background);
+  --g-surface: var(--m-surface);
+  --g-read-row: var(--m-row-read);
+  --g-hover: var(--m-surface-container-high);
+  --g-search: var(--m-surface-container-high);
+  --g-active: var(--m-primary-container);
+  --g-active-text: var(--m-on-primary-container);
+  --g-selected: var(--m-row-selected);
+  --g-compose: var(--m-secondary-container);
+  --g-compose-text: var(--m-on-secondary-container);
+  --g-star: var(--m-star);
+  --g-text: var(--m-on-surface);
+  --g-muted: var(--m-on-surface-muted);
+  --g-icon: var(--m-on-surface-variant);
+  --g-border: var(--m-divider);
+  --g-splitter: var(--m-divider-soft);
+  --g-focus: var(--m-primary);
+  --g-scrollbar: var(--m-outline-variant);
+  --g-transparent: var(--m-transparent);
+  --g-shadow-1: var(--m-elev-1);
+  --g-shadow-2: var(--m-elev-2);
+  --g-row-line: inset 0 -1px 0 var(--m-divider);
+  --g-radius-pill: var(--m-shape-full);
+  --g-radius-card: var(--m-shape-md);
+  --g-radius-compose: var(--m-shape-lg);
+  --g-font: var(--m-font);
+}
+
+/* ---------- 3. Thunderbird dəyişənləri → Material ----------
+   Yüksək kontrast rejimində toxunulmur (orada sistem rəngləri lazımdır). */
+@media not (prefers-contrast) {
+  :root {
+    /* Xam açıq dəyərlər */
+    --color-surface-base-light: #ffffff !important;
+    --color-surface-raised-light: #ffffff !important;
+    --color-surface-subtle-light: #f0f4f9 !important;
+    --color-surface-lower-light: #f6f8fc !important;
+    --color-surface-deep-light: #e9eef6 !important;
+    --color-surface-border-light: #e1e5ea !important;
+    --color-surface-border-intense-light: #747775 !important;
+    --color-text-base-light: #1f1f1f !important;
+    --color-text-secondary-light: #444746 !important;
+    --color-text-muted-light: #5e5e5e !important;
+    --color-text-brand-light: #0b57d0 !important;
+    --color-text-highlight-light: #0b57d0 !important;
+    --color-text-critical-light: #b3261e !important;
+
+    /* Xam tünd dəyərlər */
+    --color-surface-base-dark: #1e1f20 !important;
+    --color-surface-raised-dark: #282a2c !important;
+    --color-surface-subtle-dark: #232427 !important;
+    --color-surface-lower-dark: #131314 !important;
+    --color-surface-deep-dark: #333537 !important;
+    --color-surface-border-dark: #3c4043 !important;
+    --color-surface-border-intense-dark: #8e918f !important;
+    --color-text-base-dark: #e3e3e3 !important;
+    --color-text-secondary-dark: #c4c7c5 !important;
+    --color-text-muted-dark: #a8abaf !important;
+    --color-text-brand-dark: #a8c7fa !important;
+    --color-text-highlight-dark: #a8c7fa !important;
+    --color-text-critical-dark: #f2b8b5 !important;
+
+    /* Köhnə "layout" dəyişənləri */
+    --layout-background-0: var(--m-surface) !important;
+    --layout-background-1: var(--m-background) !important;
+    --layout-background-2: var(--m-surface-container-high) !important;
+    --layout-background-3: var(--m-surface-container-high) !important;
+    --layout-background-4: var(--m-surface-container-highest) !important;
+    --layout-color-0: var(--m-on-surface) !important;
+    --layout-color-1: var(--m-on-surface) !important;
+    --layout-color-2: var(--m-on-surface-variant) !important;
+
+    /* Vurğu / seçilmə */
+    --selected-item-color: var(--m-primary) !important;
+    --selected-item-text-color: var(--m-on-primary) !important;
+    --focus-outline-color: var(--m-primary) !important;
+    accent-color: var(--m-primary) !important;
+
+    /* Yan panellər */
+    --sidebar-background: var(--m-background) !important;
+    --sidebar-border: var(--m-divider) !important;
+    --sidebar-background-color: var(--m-background) !important;
+    --sidebar-border-color: var(--m-divider) !important;
+
+    /* Düymələr: tonal, çərçivəsiz, yuvarlaq */
+    --button-border-radius: 20px !important;
+    --button-border-color: var(--m-transparent) !important;
+    --button-background-color: var(--m-surface-container-high) !important;
+    --button-hover-background-color: var(--m-surface-container-highest) !important;
+    --button-active-background-color: var(--m-pressed) !important;
+    --button-text-color: var(--m-on-surface) !important;
+    --button-hover-text-color: var(--m-on-surface) !important;
+    --button-pressed-shadow: none !important;
+    --button-pressed-indicator-shadow: none !important;
+
+    /* Əsas (primary) düymə: dolu mavi */
+    --button-primary-background-color: var(--m-primary) !important;
+    --button-primary-hover-background-color: color-mix(in srgb, var(--m-primary) 92%, var(--m-on-primary)) !important;
+    --button-primary-active-background-color: color-mix(in srgb, var(--m-primary) 85%, var(--m-on-primary)) !important;
+    --button-primary-border-color: var(--m-transparent) !important;
+    --button-primary-text-color: var(--m-on-primary) !important;
+    --button-primary-shadow: none !important;
+    --button-primary-hover-shadow: var(--m-elev-1) !important;
+
+    /* Sahələr */
+    --input-text-border-radius: var(--m-shape-sm) !important;
+    --input-search-border-radius: var(--m-shape-full) !important;
+    --input-border-color: var(--m-outline-variant) !important;
+
+    /* Siyahı kartları (poçt, ünvan kitabçası) */
+    --listbox-border-radius: var(--m-shape-md) !important;
+
+    /* Panellər və menyular (kök səviyyədə təyin olunanlar) */
+    --panel-background-color: var(--m-surface-container) !important;
+    --panel-border-color: var(--m-transparent) !important;
+    --panel-border-radius: var(--m-shape-md) !important;
+    --panel-separator-color: var(--m-divider) !important;
+  }
+}

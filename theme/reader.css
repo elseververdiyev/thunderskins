@@ -1,0 +1,178 @@
+/* Keep Thunderbird's calculated row heights and the unread indicator intact. */
+#threadTree .card-layout:not([data-properties~="dummy"]) .card-container > .thread-card-column:last-child {
+  --initial: "•";
+  --tone: 215;
+  --avatar: 2.25rem;
+  min-inline-size: 0;
+  padding-inline-start: calc(var(--avatar) + 0.65rem) !important;
+
+  &::before {
+    content: var(--initial) / "";
+    position: absolute;
+    inset-inline-start: 2px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    inline-size: var(--avatar);
+    block-size: var(--avatar);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font: 600 1rem/1 "Segoe UI", sans-serif;
+    background: light-dark(hsl(var(--tone) 75% 90%), hsl(var(--tone) 42% 28%));
+    color: light-dark(hsl(var(--tone) 68% 29%), hsl(var(--tone) 90% 88%));
+    pointer-events: none;
+  }
+
+  /* thread-card.mjs sets title to the displayed name on each row reuse. */
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline-start: 2px;
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    inline-size: var(--avatar);
+    block-size: var(--avatar);
+    border-radius: 50%;
+    background: var(--contact-photo, none) center / cover no-repeat;
+    pointer-events: none;
+  }
+  &:has(> .thread-card-row > .sender:is([title^="A"], [title^="a"])) { --initial: "A"; --tone: 217; }
+  &:has(> .thread-card-row > .sender:is([title^="B"], [title^="b"])) { --initial: "B"; --tone: 163; }
+  &:has(> .thread-card-row > .sender:is([title^="C"], [title^="c"])) { --initial: "C"; --tone: 268; }
+  &:has(> .thread-card-row > .sender:is([title^="D"], [title^="d"])) { --initial: "D"; --tone: 345; }
+  &:has(> .thread-card-row > .sender:is([title^="E"], [title^="e"])) { --initial: "E"; --tone: 190; }
+  &:has(> .thread-card-row > .sender:is([title^="F"], [title^="f"])) { --initial: "F"; --tone: 28; }
+  &:has(> .thread-card-row > .sender:is([title^="G"], [title^="g"])) { --initial: "G"; --tone: 236; }
+  &:has(> .thread-card-row > .sender:is([title^="H"], [title^="h"])) { --initial: "H"; --tone: 217; }
+  &:has(> .thread-card-row > .sender:is([title^="I"], [title^="ı"])) { --initial: "I"; --tone: 163; }
+  &:has(> .thread-card-row > .sender:is([title^="J"], [title^="j"])) { --initial: "J"; --tone: 268; }
+  &:has(> .thread-card-row > .sender:is([title^="K"], [title^="k"])) { --initial: "K"; --tone: 345; }
+  &:has(> .thread-card-row > .sender:is([title^="L"], [title^="l"])) { --initial: "L"; --tone: 190; }
+  &:has(> .thread-card-row > .sender:is([title^="M"], [title^="m"])) { --initial: "M"; --tone: 28; }
+  &:has(> .thread-card-row > .sender:is([title^="N"], [title^="n"])) { --initial: "N"; --tone: 236; }
+  &:has(> .thread-card-row > .sender:is([title^="O"], [title^="o"])) { --initial: "O"; --tone: 217; }
+  &:has(> .thread-card-row > .sender:is([title^="P"], [title^="p"])) { --initial: "P"; --tone: 163; }
+  &:has(> .thread-card-row > .sender:is([title^="Q"], [title^="q"])) { --initial: "Q"; --tone: 268; }
+  &:has(> .thread-card-row > .sender:is([title^="R"], [title^="r"])) { --initial: "R"; --tone: 345; }
+  &:has(> .thread-card-row > .sender:is([title^="S"], [title^="s"])) { --initial: "S"; --tone: 190; }
+  &:has(> .thread-card-row > .sender:is([title^="T"], [title^="t"])) { --initial: "T"; --tone: 28; }
+  &:has(> .thread-card-row > .sender:is([title^="U"], [title^="u"])) { --initial: "U"; --tone: 236; }
+  &:has(> .thread-card-row > .sender:is([title^="V"], [title^="v"])) { --initial: "V"; --tone: 217; }
+  &:has(> .thread-card-row > .sender:is([title^="W"], [title^="w"])) { --initial: "W"; --tone: 163; }
+  &:has(> .thread-card-row > .sender:is([title^="X"], [title^="x"])) { --initial: "X"; --tone: 268; }
+  &:has(> .thread-card-row > .sender:is([title^="Y"], [title^="y"])) { --initial: "Y"; --tone: 345; }
+  &:has(> .thread-card-row > .sender:is([title^="Z"], [title^="z"])) { --initial: "Z"; --tone: 190; }
+  &:has(> .thread-card-row > .sender:is([title^="Ə"], [title^="ə"])) { --initial: "Ə"; --tone: 28; }
+  &:has(> .thread-card-row > .sender:is([title^="Ç"], [title^="ç"])) { --initial: "Ç"; --tone: 236; }
+  &:has(> .thread-card-row > .sender:is([title^="Ğ"], [title^="ğ"])) { --initial: "Ğ"; --tone: 217; }
+  &:has(> .thread-card-row > .sender:is([title^="İ"], [title^="i"])) { --initial: "İ"; --tone: 163; }
+  &:has(> .thread-card-row > .sender:is([title^="Ö"], [title^="ö"])) { --initial: "Ö"; --tone: 268; }
+  &:has(> .thread-card-row > .sender:is([title^="Ş"], [title^="ş"])) { --initial: "Ş"; --tone: 345; }
+  &:has(> .thread-card-row > .sender:is([title^="Ü"], [title^="ü"])) { --initial: "Ü"; --tone: 190; }
+  &:has(> .thread-card-row > .sender:is([title^="А"], [title^="а"])) { --initial: "А"; --tone: 28; }
+  &:has(> .thread-card-row > .sender:is([title^="Б"], [title^="б"])) { --initial: "Б"; --tone: 236; }
+  &:has(> .thread-card-row > .sender:is([title^="В"], [title^="в"])) { --initial: "В"; --tone: 217; }
+  &:has(> .thread-card-row > .sender:is([title^="Г"], [title^="г"])) { --initial: "Г"; --tone: 163; }
+  &:has(> .thread-card-row > .sender:is([title^="Д"], [title^="д"])) { --initial: "Д"; --tone: 268; }
+  &:has(> .thread-card-row > .sender:is([title^="Е"], [title^="е"])) { --initial: "Е"; --tone: 345; }
+  &:has(> .thread-card-row > .sender:is([title^="Ё"], [title^="ё"])) { --initial: "Ё"; --tone: 190; }
+  &:has(> .thread-card-row > .sender:is([title^="Ж"], [title^="ж"])) { --initial: "Ж"; --tone: 28; }
+  &:has(> .thread-card-row > .sender:is([title^="З"], [title^="з"])) { --initial: "З"; --tone: 236; }
+  &:has(> .thread-card-row > .sender:is([title^="И"], [title^="и"])) { --initial: "И"; --tone: 217; }
+  &:has(> .thread-card-row > .sender:is([title^="Й"], [title^="й"])) { --initial: "Й"; --tone: 163; }
+  &:has(> .thread-card-row > .sender:is([title^="К"], [title^="к"])) { --initial: "К"; --tone: 268; }
+  &:has(> .thread-card-row > .sender:is([title^="Л"], [title^="л"])) { --initial: "Л"; --tone: 345; }
+  &:has(> .thread-card-row > .sender:is([title^="М"], [title^="м"])) { --initial: "М"; --tone: 190; }
+  &:has(> .thread-card-row > .sender:is([title^="Н"], [title^="н"])) { --initial: "Н"; --tone: 28; }
+  &:has(> .thread-card-row > .sender:is([title^="О"], [title^="о"])) { --initial: "О"; --tone: 236; }
+  &:has(> .thread-card-row > .sender:is([title^="П"], [title^="п"])) { --initial: "П"; --tone: 217; }
+  &:has(> .thread-card-row > .sender:is([title^="Р"], [title^="р"])) { --initial: "Р"; --tone: 163; }
+  &:has(> .thread-card-row > .sender:is([title^="С"], [title^="с"])) { --initial: "С"; --tone: 268; }
+  &:has(> .thread-card-row > .sender:is([title^="Т"], [title^="т"])) { --initial: "Т"; --tone: 345; }
+  &:has(> .thread-card-row > .sender:is([title^="У"], [title^="у"])) { --initial: "У"; --tone: 190; }
+  &:has(> .thread-card-row > .sender:is([title^="Ф"], [title^="ф"])) { --initial: "Ф"; --tone: 28; }
+  &:has(> .thread-card-row > .sender:is([title^="Х"], [title^="х"])) { --initial: "Х"; --tone: 236; }
+  &:has(> .thread-card-row > .sender:is([title^="Ц"], [title^="ц"])) { --initial: "Ц"; --tone: 217; }
+  &:has(> .thread-card-row > .sender:is([title^="Ч"], [title^="ч"])) { --initial: "Ч"; --tone: 163; }
+  &:has(> .thread-card-row > .sender:is([title^="Ш"], [title^="ш"])) { --initial: "Ш"; --tone: 268; }
+  &:has(> .thread-card-row > .sender:is([title^="Щ"], [title^="щ"])) { --initial: "Щ"; --tone: 345; }
+  &:has(> .thread-card-row > .sender:is([title^="Ъ"], [title^="ъ"])) { --initial: "Ъ"; --tone: 190; }
+  &:has(> .thread-card-row > .sender:is([title^="Ы"], [title^="ы"])) { --initial: "Ы"; --tone: 28; }
+  &:has(> .thread-card-row > .sender:is([title^="Ь"], [title^="ь"])) { --initial: "Ь"; --tone: 236; }
+  &:has(> .thread-card-row > .sender:is([title^="Э"], [title^="э"])) { --initial: "Э"; --tone: 217; }
+  &:has(> .thread-card-row > .sender:is([title^="Ю"], [title^="ю"])) { --initial: "Ю"; --tone: 163; }
+  &:has(> .thread-card-row > .sender:is([title^="Я"], [title^="я"])) { --initial: "Я"; --tone: 268; }
+  &:has(> .thread-card-row > .sender:is([title^="0"])) { --initial: "0"; --tone: 345; }
+  &:has(> .thread-card-row > .sender:is([title^="1"])) { --initial: "1"; --tone: 190; }
+  &:has(> .thread-card-row > .sender:is([title^="2"])) { --initial: "2"; --tone: 28; }
+  &:has(> .thread-card-row > .sender:is([title^="3"])) { --initial: "3"; --tone: 236; }
+  &:has(> .thread-card-row > .sender:is([title^="4"])) { --initial: "4"; --tone: 217; }
+  &:has(> .thread-card-row > .sender:is([title^="5"])) { --initial: "5"; --tone: 163; }
+  &:has(> .thread-card-row > .sender:is([title^="6"])) { --initial: "6"; --tone: 268; }
+  &:has(> .thread-card-row > .sender:is([title^="7"])) { --initial: "7"; --tone: 345; }
+  &:has(> .thread-card-row > .sender:is([title^="8"])) { --initial: "8"; --tone: 190; }
+  &:has(> .thread-card-row > .sender:is([title^="9"])) { --initial: "9"; --tone: 28; }
+}
+
+#threadTree .card-layout .thread-card-subject-container {
+  min-inline-size: 0;
+  display: flex;
+}
+#threadTree .card-layout:not([data-properties~="unread"]) .sender {
+  font-weight: 600 !important;
+}
+#threadTree .card-layout:not(.selected, [data-properties~="unread"]) .subject {
+  color: var(--m-on-surface-variant) !important;
+}
+#threadTree .card-layout .date {
+  font-size: 0.85rem !important;
+}
+@media (max-width: 420px) {
+  #threadTree .card-layout:not([data-properties~="dummy"]) .card-container > .thread-card-column:last-child {
+    --avatar: 1.8rem;
+  }
+}
+
+/* Shared by the reading pane and standalone message windows. */
+#messageHeader.message-header-container {
+  --recipient-avatar-size: 2.3rem !important;
+  --recipient-avatar-color: var(--m-on-primary-container);
+  --recipient-avatar-background-color: var(--m-primary-container);
+  --recipient-multi-line-gap: 0;
+  padding: 8px clamp(10px, 1.5vw, 22px) 9px !important;
+  row-gap: 2px !important;
+  font-size: 0.93rem !important;
+  border-block-end: 1px solid var(--m-divider) !important;
+}
+#messageHeader .message-header-extra-container {
+  row-gap: 2px !important;
+}
+#messageHeader #expandedfromBox .recipient-avatar {
+  border-radius: 50% !important;
+  font-weight: 600;
+  margin-inline-end: 9px;
+}
+#messageHeader :is(.recipient-multi-line-address, #dateLabel, #dateLabelSubject, .message-header-label) {
+  font-size: 0.86rem !important;
+  color: var(--m-on-surface-muted) !important;
+}
+#messageHeader #expandedsubjectBox {
+  font-size: 1.12rem !important;
+  font-weight: 600 !important;
+  line-height: 1.3 !important;
+  overflow-wrap: anywhere;
+}
+#messageHeader #headerSubjectSecurityContainer {
+  margin-block-start: 3px;
+}
+#messageHeader #expandedsubjectLabel {
+  margin-block-start: 2px !important;
+}
+#messageHeader #header-view-toolbar .message-header-view-button {
+  font-size: 0.88rem !important;
+  padding-block: 3px !important;
+}
+#attachmentBar {
+  font-size: 0.9rem !important;
+  padding-block: 3px !important;
+}

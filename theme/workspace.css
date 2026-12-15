@@ -1,0 +1,66 @@
+/* Parametrlər, hesablar və söhbətlər */
+#pref-category-box,
+#pref-category-box #categories,
+#accountTreeBox,
+#chatPanel :is(#listPaneBox, #contactlistbox, #contextPane) {
+  background-color: var(--m-background) !important;
+  border-color: var(--m-divider) !important;
+}
+
+#MailPreferences .main-content,
+#chatPanel #conversationsBox {
+  background-color: var(--m-surface) !important;
+  color: var(--m-on-surface) !important;
+}
+
+#MailPreferences #searchInput {
+  border-radius: var(--m-shape-full) !important;
+  background-color: var(--m-surface-container) !important;
+  color: var(--m-on-surface) !important;
+  border-color: var(--m-divider) !important;
+}
+
+#pref-category-box .category,
+#accounttree li > .container,
+#contactlistbox > richlistitem {
+  border-radius: var(--m-shape-full) !important;
+}
+
+#pref-category-box .category:hover,
+#accounttree li > .container:hover,
+#contactlistbox > richlistitem:hover {
+  background-color: var(--m-surface-container-high) !important;
+}
+
+#pref-category-box .category[selected="true"],
+#accounttree li.selected > .container,
+#contactlistbox > richlistitem[selected="true"] {
+  background-color: var(--m-primary-container) !important;
+  color: var(--m-on-primary-container) !important;
+  font-weight: 600 !important;
+}
+
+#accountTreeCreateAccount {
+  background-color: var(--m-secondary-container) !important;
+  color: var(--m-on-secondary-container) !important;
+  border-radius: var(--m-shape-lg) !important;
+}
+
+#accountCentral .account-central-section.zebra {
+  border-radius: var(--m-shape-lg) !important;
+  background-color: var(--m-surface-container) !important;
+}
+
+#accountCentral .btn-hub:not(.btn-inline) {
+  background-color: var(--m-surface) !important;
+  border-radius: var(--m-shape-lg) !important;
+  color: var(--m-on-surface) !important;
+  box-shadow: inset 0 0 0 1px var(--m-divider) !important;
+}
+
+#accountCentral .btn-hub:not(.btn-inline):enabled:hover,
+#accountTreeCreateAccount:enabled:hover {
+  background-color: var(--m-primary-container) !important;
+  color: var(--m-on-primary-container) !important;
+  box-shadow: var(--m-elev-1) !important;
+}

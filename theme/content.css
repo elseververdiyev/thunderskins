@@ -1,0 +1,29 @@
+/* Limit typography changes to received mail, leaving compose and web tabs alone. */
+@-moz-document url-prefix("imap:"), url-prefix("mailbox:"), url-prefix("news:") {
+  @media screen and (forced-colors: none) and (prefers-contrast: no-preference) {
+    body:has(> :is(.moz-text-plain, .moz-text-flowed, .moz-text-html)):not(:has(table)) {
+      margin: 0 !important;
+      padding: 12px clamp(12px, 2vw, 32px) 24px !important;
+      max-inline-size: 76ch;
+      font-family: "Segoe UI", sans-serif;
+      line-height: 1.5;
+      overflow-wrap: anywhere;
+    }
+    body:not(:has(table)) :is(.moz-text-plain, .moz-text-flowed, .moz-text-html) {
+      line-height: 1.5;
+      & img:not([width="1"]) {
+        max-inline-size: 100% !important;
+        block-size: auto !important;
+      }
+      & blockquote[type="cite"] {
+        margin-inline: 0.4em 0 !important;
+        padding-inline-start: 1em !important;
+        border-inline-start: 3px solid light-dark(#a8c7fa, #4973a9) !important;
+      }
+      & p.MsoNormal {
+        margin-block: 0 0.55em !important;
+        line-height: 1.45 !important;
+      }
+    }
+  }
+}

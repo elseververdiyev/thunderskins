@@ -1,0 +1,75 @@
+/* =========================================================
+   Material tema — ÜNVAN KİTABÇASI (aboutAddressBook.xhtml)
+   Seçicilər _tb_source\...\aboutAddressBook.xhtml/.js/.css-dən yoxlanıb.
+   ========================================================= */
+
+/* ---------- Panellərin fonu ---------- */
+#booksPane,
+#cardsPane {
+  background-color: var(--m-background) !important;
+}
+#detailsPane {
+  background-color: var(--m-surface) !important;
+}
+
+/* ---------- "Yeni kişi": Compose üslubunda ---------- */
+#booksPaneCreateContact {
+  background-color: var(--m-secondary-container) !important;
+  color: var(--m-on-secondary-container) !important;
+  border-color: var(--m-transparent) !important;
+  border-radius: var(--m-shape-lg) !important;
+  box-shadow: var(--m-elev-1) !important;
+}
+#booksPaneCreateContact:hover {
+  box-shadow: var(--m-elev-2) !important;
+}
+
+/* ---------- Kitab siyahısı: qovluqlar kimi sağı yuvarlaq pill ---------- */
+#books :is(.bookRow, .listRow) > :is(.bookRow-container, .listRow-container) {
+  border-start-end-radius: var(--m-shape-full) !important;
+  border-end-end-radius: var(--m-shape-full) !important;
+  margin-inline-end: 12px !important;
+}
+#books :is(.bookRow, .listRow) > :is(.bookRow-container, .listRow-container):hover {
+  background-color: var(--m-surface-container-high) !important;
+}
+#books :is(.bookRow, .listRow).selected > :is(.bookRow-container, .listRow-container) {
+  background-color: var(--m-primary-container) !important;
+  color: var(--m-on-primary-container) !important;
+}
+
+/* ---------- Axtarış: pill ---------- */
+search-bar#searchInput {
+  --search-padding: 8px !important;
+}
+
+/* ---------- Kontakt kartları ---------- */
+#cards .card-layout > td > .card-container {
+  background-color: var(--m-surface) !important;
+  border-color: var(--m-transparent) !important;
+  border-radius: var(--m-shape-md) !important;
+  box-shadow: none !important;
+  color: var(--m-on-surface) !important;
+}
+#cards .card-layout:hover > td > .card-container {
+  box-shadow: var(--m-elev-1) !important;
+}
+#cards .card-layout.selected > td > .card-container {
+  background-color: var(--m-row-selected) !important;
+}
+
+#detailsBody section {
+  background-color: var(--m-surface-container-low) !important;
+  border-radius: var(--m-shape-lg) !important;
+  border-color: var(--m-divider) !important;
+  box-shadow: none !important;
+}
+
+#cards tr[is="ab-table-card-row"]:hover {
+  background-color: var(--m-surface-container-high) !important;
+}
+
+#cards tr[is="ab-table-card-row"].selected {
+  background-color: var(--m-row-selected) !important;
+  color: var(--m-on-secondary-container) !important;
+}

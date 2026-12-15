@@ -1,0 +1,80 @@
+/* =========================================================
+   Material tema — YAZMA PƏNCƏRƏSİ (messengercompose.xhtml)
+   Seçicilər _tb_source\...\messengercompose.xhtml-dən yoxlanıb.
+   ========================================================= */
+
+/* ---------- Pəncərə fonu və alət zolağı ---------- */
+#compose-toolbox,
+#composeToolbar2 {
+  background-color: var(--m-background) !important;
+  border-color: var(--m-transparent) !important;
+}
+
+/* ---------- Başlıq sahələri (Kimdən / Kime / Konu) ----------
+   Gmail kimi: çərçivəsiz, yalnız alt xətt; fokusda mavi xətt. */
+#MsgHeadersToolbar {
+  background-color: var(--m-surface) !important;
+}
+#MsgHeadersToolbar .address-container,
+#msgSubject {
+  background-color: var(--m-transparent) !important;
+  border-color: var(--m-transparent) !important;
+  border-block-end-color: var(--m-divider) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+#MsgHeadersToolbar .address-container:focus-within,
+#msgSubject:focus {
+  border-block-end-color: var(--m-primary) !important;
+  box-shadow: inset 0 -1px var(--m-primary) !important;
+}
+
+/* ---------- "Gönder" düyməsi: dolu mavi pill ---------- */
+#button-send {
+  background-color: var(--m-primary) !important;
+  color: var(--m-on-primary) !important;
+  border-color: var(--m-transparent) !important;
+  border-radius: var(--m-shape-full) !important;
+  padding-inline: 12px 18px !important;
+  font-weight: 500 !important;
+}
+#button-send:not([disabled]):hover {
+  background-color: color-mix(in srgb, var(--m-primary) 92%, var(--m-on-primary)) !important;
+  box-shadow: var(--m-elev-1) !important;
+}
+
+/* Alət zolağının digər düymələri: şəffaf, yuvarlaq hover */
+#composeToolbar2 toolbarbutton:not(#button-send) {
+  border-radius: var(--m-shape-full) !important;
+}
+
+/* ---------- Format zolağı: yumşaq fonlu pill ---------- */
+#FormatToolbar {
+  background-color: var(--m-surface-container) !important;
+  border-color: var(--m-transparent) !important;
+  border-radius: var(--m-shape-full) !important;
+  margin-inline: 8px !important;
+}
+
+/* ---------- Qoşma siyahısı ---------- */
+#attachmentBucket {
+  background-color: var(--m-surface) !important;
+}
+
+/* Yanl?? ?nvan v? ?ifr?l?m? x?b?rdarl?qlar? ?z r?ngind? qal?r. */
+#MsgHeadersToolbar .address-pill:not(.editing, .invalid-address, .key-issue, [selected]) {
+  background-color: var(--m-surface-container) !important;
+  color: var(--m-on-surface) !important;
+  border-radius: var(--m-shape-sm) !important;
+}
+
+#MsgHeadersToolbar .address-pill:not(.editing, .invalid-address, .key-issue, [selected]):is(:hover, :focus) {
+  background-color: var(--m-primary-container) !important;
+  color: var(--m-on-primary-container) !important;
+}
+
+#button-send[disabled] {
+  background-color: var(--m-surface-container-highest) !important;
+  color: var(--m-on-surface-muted) !important;
+}
