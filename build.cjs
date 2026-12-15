@@ -11,7 +11,7 @@ for(const [lang,values] of Object.entries(strings)){
  assert(values.seconds.includes("{n}"));
  files["_locales/"+lang+"/messages.json"]=JSON.stringify({description:{message:values.description}});
 }
-files["strings.js"]="const mmStrings="+JSON.stringify(strings)+";\n";
+files["strings.js"]="var mmStrings="+JSON.stringify(strings)+";\n";
 const prefix=files["strings.js"]+read("src/language.js")+"\n";
 for(const name of ["manifest.json","pane.json","categories.json","photos.json","pane.js","categories.js",
  "photos.js","background.js","actions.js","hold.js","hold.html","mail.css","mail.svg"]){
@@ -21,6 +21,9 @@ for(const name of ["manifest.json","pane.json","categories.json","photos.json","
  if(name.endsWith(".js"))new (require("node:vm").Script)(files[name],{filename:name});
  if(name.endsWith(".json"))JSON.parse(source);
 }
+// Thunderbird loads all experiment scripts of one add-on into a shared global,
+// so a top-level const/let declared in two of them stops the second from loading.
+new (require("node:vm").Script)(["pane.js","categories.js","photos.js"].map(f=>files[f]).join("\n;\n"),{filename:"experiments"});
 const theme=read("theme/index.css")
  .replace(/@import url\("([\w-]+\.css)"\);/g,(_,file)=>read("theme/"+file))
  .replace(/\.\.\/icons\/([\w-]+\.svg)/g,(_,name)=>
