@@ -1,37 +1,81 @@
-[← Thunderskins](../README.ru.md)
+<p align="left"><a href="../README.ru.md">← Thunderskins</a></p>
 
-[English](README.md) · [Azərbaycanca](README.az.md) · **Русский** · [Türkçe](README.tr.md)
+<p align="center">
+  <img src="screenshots/framed-light.png" alt="Thunderskins Material в Thunderbird, светлый режим" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/elseververdiyev/thunderskins/releases/latest/download/Thunderskins-Material.xpi"><img alt="Скачать" src="https://img.shields.io/badge/%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C-.xpi-0b57d0?style=for-the-badge"></a>
+  <img alt="Thunderbird 162+" src="https://img.shields.io/badge/Thunderbird-162%2B-062e6f?style=for-the-badge">
+  <img alt="Версия 3.2.0" src="https://img.shields.io/badge/%D0%92%D0%B5%D1%80%D1%81%D0%B8%D1%8F-3.2.0-0842a0?style=for-the-badge">
+  <a href="../LICENSE"><img alt="Лицензия MIT" src="https://img.shields.io/badge/%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-5e6472?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">🇬🇧 English</a> · <a href="README.az.md">🇦🇿 Azərbaycanca</a> · 🇷🇺 <b>Русский</b> · <a href="README.tr.md">🇹🇷 Türkçe</a>
+</p>
 
 # Thunderskins Material
 
-Оформление Material для Thunderbird: тема в стиле Material Design и инструменты для почты в одном дополнении.
+**Material Design для Thunderbird вместе с инструментами, привычными по веб-почте: категории, фото контактов, статусы и отмена отправки. Всё в одном дополнении.**
 
-![Тема Material в Thunderskins, светлый режим](screenshots/inbox-ru.png)
+## Светлый и тёмный режим
 
-![Тема Material в Thunderskins, тёмный режим](screenshots/dark-en.png)
+Тема следует светлому и тёмному режиму Thunderbird. Кнопка 🌙 в заголовке списка писем переключает режим вручную.
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/framed-light.png" alt="Светлый режим"></td>
+<td width="50%"><img src="screenshots/framed-dark.png" alt="Тёмный режим"></td>
+</tr>
+<tr>
+<td align="center"><b>Светлый</b></td>
+<td align="center"><b>Тёмный</b></td>
+</tr>
+</table>
 
 ## Возможности
 
-- **Тема Material** для окон почты, календаря, адресной книги, нового письма и настроек. Следует светлому и тёмному режиму Thunderbird, режим можно переключить и вручную кнопкой темы.
-- **Категории входящих**: вкладки «Все», «Основные», «Промоакции», «Соцсети» и «Оповещения» над списком писем.
-- **Инструменты для писем**: метки статуса («Срочно», «В ожидании», «Готово», «Работа»), закрепление, откладывание, режим чтения и быстрые ответы с шаблонами.
-- **Фотографии контактов** в списке писем.
-- **Отмена и отложенная отправка**: в окне обратного отсчёта можно отменить отправку, поставить её на паузу или назначить время.
-- **Четыре языка**: английский, азербайджанский, русский и турецкий.
+| | Возможность | Как работает |
+|---|---|---|
+| 🎨 | **Тема Material** | Окна почты, календаря, адресной книги, нового письма и настроек, в светлом и тёмном режиме |
+| 🗂️ | **Категории входящих** | Вкладки **Все, Основные, Промоакции, Соцсети** и **Оповещения** над списком писем |
+| 🏷️ | **Статусы** | «Срочно», «В ожидании», «Готово» и «Работа» |
+| 📌 | **Закрепление и откладывание** | Закрепите письмо вверху списка или отложите его на потом |
+| 📖 | **Режим чтения** | Письмо открывается прямо в списке и разворачивается на всю ширину |
+| ⚡ | **Быстрые ответы** | Ответ прямо из списка писем, с сохранёнными шаблонами |
+| 🖼️ | **Фото контактов** | Фото из адресной книги в списке писем; если фото нет — инициалы |
+| ↩️ | **Отмена отправки** | В окне обратного отсчёта отправку можно отменить, приостановить или запланировать |
+| 🌐 | **Четыре языка** | Английский, азербайджанский, русский и турецкий |
+
+## Четыре языка
+
+<p align="center"><img src="screenshots/languages.png" alt="Вкладки категорий на английском, азербайджанском, русском и турецком" width="100%"></p>
+
+По умолчанию дополнение использует язык Thunderbird. Чтобы сменить его, откройте меню 🌐 в заголовке списка писем, выберите язык и перезапустите Thunderbird. Меню самого Thunderbird остаются на языке Thunderbird.
+
+> Скриншоты сделаны в Thunderbird с турецким интерфейсом, поэтому надписи самого Thunderbird (названия папок, поиск, быстрый фильтр) на турецком. Надписи дополнения следуют языку, выбранному в меню 🌐.
 
 ## Установка
 
 Нужен Thunderbird 162 или новее.
 
-1. Скачайте `Thunderskins-Material.xpi` из [последнего выпуска](https://github.com/elseververdiyev/thunderskins/releases/latest).
-2. В Thunderbird откройте **Дополнения и темы** (`Ctrl+Shift+A`), нажмите на шестерёнку и выберите **Установить дополнение из файла…**.
-3. Выберите файл, подтвердите разрешения и перезапустите Thunderbird.
+1. Скачайте [**Thunderskins-Material.xpi**](https://github.com/elseververdiyev/thunderskins/releases/latest/download/Thunderskins-Material.xpi) из последнего выпуска.
+2. В Thunderbird откройте **Дополнения и темы** (`Ctrl+Shift+A`).
+3. Нажмите на ⚙️ шестерёнку и выберите **Установить дополнение из файла…**.
+4. Выберите файл, подтвердите разрешения и перезапустите Thunderbird.
 
-Если раньше у вас был Material Mail, Thunderskins заменит его как обновление. Удалите отдельные дополнения *Material Inbox Tabs* и *Material Contact Photos*, а также строку с темой из `userChrome.css`, если вы её добавляли.
+<details>
+<summary>Раньше пользовались Material Mail?</summary>
 
-## Язык
+Thunderskins заменит Material Mail как обновление. Удалите отдельные дополнения *Material Inbox Tabs* и *Material Contact Photos*, а также строку с темой из `userChrome.css`, если вы её добавляли.
+</details>
 
-По умолчанию дополнение использует язык Thunderbird. Чтобы сменить его, откройте меню 🌐 в заголовке списка писем, выберите язык и перезапустите Thunderbird. Меню самого Thunderbird остаются на языке Thunderbird.
+## Конфиденциальность
+
+- **Ничего не собирается и никуда не отправляется.** Нет аналитики, слежки и рекламы.
+- Дополнение само не делает сетевых запросов. Настройки хранятся в профиле Thunderbird.
+- Фото контактов берутся из локальной адресной книги.
 
 ## Сборка из исходников
 
@@ -54,7 +98,8 @@ node tests/send.test.cjs   # отмена и отложенная отправк
 
 Если `playwright-core` установлен в другом месте, укажите его папку в `PLAYWRIGHT_PATH`.
 
-## Структура проекта
+<details>
+<summary>Структура проекта</summary>
 
 | Папка | Содержимое |
 | --- | --- |
@@ -62,7 +107,8 @@ node tests/send.test.cjs   # отмена и отложенная отправк
 | `theme/` | Стили и иконки темы Material |
 | `locales/` | Строки интерфейса: `en`, `az`, `ru`, `tr` |
 | `tests/` | Тесты-симуляции |
-| `screenshots/` | Изображения для README |
+| `screenshots/` | Скриншоты Thunderbird и изображения README, которые из них делает [`../scripts/readme-art.cjs`](../scripts/readme-art.cjs) |
+</details>
 
 ## Добавить язык
 

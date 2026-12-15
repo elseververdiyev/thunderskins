@@ -1,41 +1,85 @@
-[← Thunderskins](../README.tr.md)
+<p align="left"><a href="../README.tr.md">← Thunderskins</a></p>
 
-[English](README.md) · [Azərbaycanca](README.az.md) · [Русский](README.ru.md) · **Türkçe**
+<p align="center">
+  <img src="screenshots/framed-light.png" alt="Thunderbird'de Thunderskins Material, açık mod" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/elseververdiyev/thunderskins/releases/latest/download/Thunderskins-Material.xpi"><img alt="İndir" src="https://img.shields.io/badge/%C4%B0ndir-.xpi-0b57d0?style=for-the-badge"></a>
+  <img alt="Thunderbird 162+" src="https://img.shields.io/badge/Thunderbird-162%2B-062e6f?style=for-the-badge">
+  <img alt="Sürüm 3.2.0" src="https://img.shields.io/badge/S%C3%BCr%C3%BCm-3.2.0-0842a0?style=for-the-badge">
+  <a href="../LICENSE"><img alt="MIT lisansı" src="https://img.shields.io/badge/Lisans-MIT-5e6472?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <a href="README.md">🇬🇧 English</a> · <a href="README.az.md">🇦🇿 Azərbaycanca</a> · <a href="README.ru.md">🇷🇺 Русский</a> · 🇹🇷 <b>Türkçe</b>
+</p>
 
 # Thunderskins Material
 
-Thunderbird için Material görünümü: Material Design teması ve e-posta araçları, hepsi tek bir eklentide.
+**Thunderbird için Material Design görünümü ve web postasından alıştığın araçlar: kategoriler, kişi fotoğrafları, durum etiketleri ve gönderimi geri alma. Hepsi tek eklentide.**
 
-![Thunderskins Material teması, açık mod](screenshots/inbox-tr.png)
+## Açık ve koyu
 
-![Thunderskins Material teması, koyu mod](screenshots/dark-en.png)
+Tema Thunderbird'ün açık ve koyu moduna uyar. İleti listesi başlığındaki 🌙 düğmesiyle elle de değiştirilebilir.
+
+<table>
+<tr>
+<td width="50%"><img src="screenshots/framed-light.png" alt="Açık mod"></td>
+<td width="50%"><img src="screenshots/framed-dark.png" alt="Koyu mod"></td>
+</tr>
+<tr>
+<td align="center"><b>Açık</b></td>
+<td align="center"><b>Koyu</b></td>
+</tr>
+</table>
 
 ## Özellikler
 
-- **Material teması**: posta, takvim, adres defteri, ileti yazma ve ayarlar pencereleri için. Thunderbird'ün açık ve koyu moduna uyar; tema düğmesiyle elle de değiştirilebilir.
-- **Gelen kutusu kategorileri**: ileti listesinin üstünde Tümü, Birincil, Tanıtımlar, Sosyal ve Güncellemeler sekmeleri.
-- **İleti araçları**: durum etiketleri (Acil, Bekliyor, Tamamlandı, İş), sabitleme, erteleme, okuma görünümü ve şablonlu hızlı yanıt.
-- İleti listesinde **kişi fotoğrafları**.
-- **Gönderimi geri alma ve zamanlı gönderim**: geri sayım penceresinde gönderimi iptal edebilir, duraklatabilir veya zamanlayabilirsiniz.
-- **Dört dil**: İngilizce, Azerbaycan Türkçesi, Rusça ve Türkçe.
+| | Özellik | Nasıl çalışır |
+|---|---|---|
+| 🎨 | **Material teması** | Posta, takvim, adres defteri, ileti yazma ve ayarlar pencereleri, açık ve koyu modda |
+| 🗂️ | **Gelen kutusu kategorileri** | İleti listesinin üstünde **Tümü, Birincil, Tanıtımlar, Sosyal** ve **Güncellemeler** sekmeleri |
+| 🏷️ | **Durum etiketleri** | Acil, Bekliyor, Tamamlandı ve İş |
+| 📌 | **Sabitleme ve erteleme** | İletiyi listenin en üstüne sabitle veya sonraya ertele |
+| 📖 | **Okuma görünümü** | İletiyi doğrudan listede aç, gerekirse tam genişliğe büyüt |
+| ⚡ | **Hızlı yanıt** | İleti listesinden yanıt yaz, kayıtlı şablonlarla |
+| 🖼️ | **Kişi fotoğrafları** | Adres defterindeki fotoğraflar ileti listesinde; fotoğraf yoksa baş harfler |
+| ↩️ | **Gönderimi geri alma** | Geri sayım penceresinde gönderimi iptal et, duraklat veya zamanla |
+| 🌐 | **Dört dil** | İngilizce, Azerbaycanca, Rusça ve Türkçe |
+
+## Dört dil
+
+<p align="center"><img src="screenshots/languages.png" alt="Kategori sekmeleri İngilizce, Azerbaycanca, Rusça ve Türkçe" width="100%"></p>
+
+Eklenti varsayılan olarak Thunderbird'ün dilini kullanır. Değiştirmek için ileti listesi başlığındaki 🌐 menüsünü aç, dili seç ve Thunderbird'ü yeniden başlat. Thunderbird'ün kendi menüleri Thunderbird'ün dilinde kalır.
+
+> Ekran görüntüleri Türkçe arayüzlü Thunderbird'de alındı; bu yüzden Thunderbird'ün kendi yazıları (klasör adları, arama, hızlı süzgeç) Türkçedir. Eklentinin yazıları 🌐 menüsünde seçilen dili izler.
 
 ## Kurulum
 
 Thunderbird 162 veya daha yeni bir sürüm gerekir.
 
-1. [Son sürümden](https://github.com/elseververdiyev/thunderskins/releases/latest) `Thunderskins-Material.xpi` dosyasını indirin.
-2. Thunderbird'de **Eklentiler ve Temalar** sayfasını açın (`Ctrl+Shift+A`), dişli simgesine tıklayın ve **Dosyadan Eklenti Yükle…** seçeneğini seçin.
-3. Dosyayı seçin, izinleri onaylayın ve Thunderbird'ü yeniden başlatın.
+1. Son sürümden [**Thunderskins-Material.xpi**](https://github.com/elseververdiyev/thunderskins/releases/latest/download/Thunderskins-Material.xpi) dosyasını indir.
+2. Thunderbird'de **Eklentiler ve Temalar** sayfasını aç (`Ctrl+Shift+A`).
+3. ⚙️ dişli simgesine tıkla ve **Dosyadan Eklenti Yükle…** seç.
+4. Dosyayı seç, izinleri onayla ve Thunderbird'ü yeniden başlat.
 
-Daha önce Material Mail kullandıysanız, Thunderskins onu güncelleme olarak değiştirir. Ayrı *Material Inbox Tabs* ve *Material Contact Photos* eklentilerini kaldırın; `userChrome.css` dosyasına temayı eklediyseniz o satırı da silin.
+<details>
+<summary>Daha önce Material Mail mi kullanıyordun?</summary>
 
-## Dil
+Thunderskins, Material Mail'i güncelleme olarak değiştirir. Ayrı *Material Inbox Tabs* ve *Material Contact Photos* eklentilerini kaldır; `userChrome.css` dosyasına temayı eklediysen o satırı da sil.
+</details>
 
-Eklenti varsayılan olarak Thunderbird'ün dilini kullanır. Değiştirmek için ileti listesi başlığındaki 🌐 menüsünü açın, dili seçin ve Thunderbird'ü yeniden başlatın. Thunderbird'ün kendi menüleri Thunderbird'ün dilinde kalır.
+## Gizlilik
+
+- **Hiçbir veri toplanmaz ve hiçbir yere gönderilmez.** Analitik, izleme ve reklam yok.
+- Eklenti kendi başına hiçbir ağ isteği göndermez. Ayarlar Thunderbird profilinde kalır.
+- Kişi fotoğrafları yerel adres defterinden alınır.
 
 ## Kaynaktan derleme
 
-Node.js 22.2 veya daha yeni bir sürüm gerekir; ek paket kurmanız gerekmez.
+Node.js 22.2 veya daha yeni bir sürüm gerekir; ek paket kurmana gerek yok.
 
 ```sh
 cd material
@@ -52,9 +96,10 @@ node tests/pane.test.cjs   # panel, kategoriler, okuma görünümü, ileti yazma
 node tests/send.test.cjs   # gönderimi geri alma ve zamanlama
 ```
 
-`playwright-core` başka bir yerde kuruluysa, klasörünü `PLAYWRIGHT_PATH` değişkenine yazın.
+`playwright-core` başka bir yerde kuruluysa, klasörünü `PLAYWRIGHT_PATH` değişkenine yaz.
 
-## Proje yapısı
+<details>
+<summary>Proje yapısı</summary>
 
 | Klasör | İçerik |
 | --- | --- |
@@ -62,13 +107,14 @@ node tests/send.test.cjs   # gönderimi geri alma ve zamanlama
 | `theme/` | Material temasının stil dosyaları ve simgeleri |
 | `locales/` | Arayüz metinleri: `en`, `az`, `ru`, `tr` |
 | `tests/` | Benzetim testleri |
-| `screenshots/` | README görselleri |
+| `screenshots/` | Thunderbird ekran görüntüleri ve bunlardan [`../scripts/readme-art.cjs`](../scripts/readme-art.cjs) ile hazırlanan README görselleri |
+</details>
 
 ## Dil ekleme
 
-1. `locales/en.json` dosyasını `locales/<kod>.json` olarak kopyalayın ve değerleri çevirin. `{n}` yer tutucusunu koruyun.
-2. Dili `addon/pane.js` dosyasındaki `languageNames` listesine ekleyin.
-3. `node build.cjs` komutunu çalıştırın; eksik bir anahtar varsa derleme hata vererek durur.
+1. `locales/en.json` dosyasını `locales/<kod>.json` olarak kopyala ve değerleri çevir. `{n}` yer tutucusunu koru.
+2. Dili `addon/pane.js` dosyasındaki `languageNames` listesine ekle.
+3. `node build.cjs` komutunu çalıştır; eksik bir anahtar varsa derleme hata vererek durur.
 
 ## Lisans
 
