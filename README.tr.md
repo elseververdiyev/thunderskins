@@ -2,79 +2,35 @@
 
 # Thunderskins
 
-Thunderbird için tasarım temaları ve e-posta araçları, hepsi tek bir eklentide. İlk tema **Material**; başka stiller de eklenecek.
+Thunderbird için tasarım görünümleri koleksiyonu. Her görünüm, kendi klasöründe, kendi README'si ve sürümüyle ayrı bir eklentidir.
 
-![Thunderskins Material teması, açık mod](docs/screenshots/inbox-tr.png)
+## Görünümler
 
-![Thunderskins Material teması, koyu mod](docs/screenshots/dark-en.png)
+| Görünüm | Açıklama |
+| --- | --- |
+| [**Material**](material/README.tr.md)<br><img src="material/screenshots/inbox-tr.png" width="360" alt="Material görünümü"> | Açık ve koyu modlu Material Design teması; gelen kutusu kategorileri, kişi fotoğrafları, ileti araçları ve gönderimi geri alma ile. İngilizce, Azerbaycan Türkçesi, Rusça, Türkçe. |
 
-## Özellikler
-
-- **Material teması**: posta, takvim, adres defteri, ileti yazma ve ayarlar pencereleri için. Thunderbird'ün açık ve koyu moduna uyar; tema düğmesiyle elle de değiştirilebilir.
-- **Gelen kutusu kategorileri**: ileti listesinin üstünde Tümü, Birincil, Tanıtımlar, Sosyal ve Güncellemeler sekmeleri.
-- **İleti araçları**: durum etiketleri (Acil, Bekliyor, Tamamlandı, İş), sabitleme, erteleme, okuma görünümü ve şablonlu hızlı yanıt.
-- İleti listesinde **kişi fotoğrafları**.
-- **Gönderimi geri alma ve zamanlı gönderim**: geri sayım penceresinde gönderimi iptal edebilir, duraklatabilir veya zamanlayabilirsiniz.
-- **Dört dil**: İngilizce, Azerbaycan Türkçesi, Rusça ve Türkçe.
+Zamanla yeni görünümler eklenecek.
 
 ## Kurulum
 
-Thunderbird 162 veya daha yeni bir sürüm gerekir.
+İstediğiniz görünümün `.xpi` dosyasını [Releases](https://github.com/elseververdiyev/thunderskins/releases) sayfasından indirin. Thunderbird'de **Eklentiler ve Temalar** sayfasını açın (`Ctrl+Shift+A`), dişli simgesine tıklayın, **Dosyadan Eklenti Yükle…** seçeneğini seçin ve Thunderbird'ü yeniden başlatın. Aynı anda yalnızca bir görünüm kurun.
 
-1. [Son sürümden](../../releases/latest) `Thunderskins.xpi` dosyasını indirin.
-2. Thunderbird'de **Eklentiler ve Temalar** sayfasını açın (`Ctrl+Shift+A`), dişli simgesine tıklayın ve **Dosyadan Eklenti Yükle…** seçeneğini seçin.
-3. Dosyayı seçin, izinleri onaylayın ve Thunderbird'ü yeniden başlatın.
+## Depo yapısı
 
-Daha önce Material Mail kullandıysanız, Thunderskins onu güncelleme olarak değiştirir. Ayrı *Material Inbox Tabs* ve *Material Contact Photos* eklentilerini kaldırın; `userChrome.css` dosyasına temayı eklediyseniz o satırı da silin.
-
-## Dil
-
-Eklenti varsayılan olarak Thunderbird'ün dilini kullanır. Değiştirmek için ileti listesi başlığındaki 🌐 menüsünü açın, dili seçin ve Thunderbird'ü yeniden başlatın. Thunderbird'ün kendi menüleri Thunderbird'ün dilinde kalır.
-
-## Kaynaktan derleme
-
-Node.js 22.2 veya daha yeni bir sürüm gerekir; ek paket kurmanız gerekmez.
-
-```sh
-node build.cjs            # Material temasıyla dist/Thunderskins.xpi oluşturur
-node build.cjs <tema>     # themes/<tema>/ klasöründeki temayla derler
+```
+material/     Material görünümü: eklenti kodu, tema, çeviriler, testler, ekran görüntüleri
+LICENSE       Tüm depo için MIT Lisansı
 ```
 
-Derleme, tüm dil dosyalarında aynı anahtarların bulunduğunu ve eklenti betiklerinin birlikte yüklenebildiğini denetler.
+## Görünüm ekleme
 
-Testler, [`playwright-core`](https://www.npmjs.com/package/playwright-core) ile Chromium'da Thunderbird panelinin bir benzetimini çalıştırır:
-
-```sh
-node build.cjs
-node tests/pane.test.cjs   # panel, kategoriler, okuma görünümü, ileti yazma
-node tests/send.test.cjs   # gönderimi geri alma ve zamanlama
-```
-
-`playwright-core` başka bir yerde kuruluysa, klasörünü `PLAYWRIGHT_PATH` değişkenine yazın.
-
-## Proje yapısı
-
-| Klasör | İçerik |
-| --- | --- |
-| `addon/` | Eklenti kodu: manifest, arka plan betikleri, Experiment API'leri |
-| `themes/material/` | Material temasının stil dosyaları ve simgeleri |
-| `locales/` | Arayüz metinleri: `en`, `az`, `ru`, `tr` |
-| `tests/` | Benzetim testleri |
-| `docs/screenshots/` | README görselleri |
-
-## Tema ekleme
-
-1. `themes/<ad>/index.css` dosyasını oluşturun. Bu dosya aynı klasördeki diğer dosyaları `@import` ile ekleyebilir ve `themes/<ad>/icons/` içindeki simgeleri `url("icons/<dosya>.svg")` olarak kullanabilir.
-2. `node build.cjs <ad>` komutunu çalıştırın ve `dist/Thunderskins.xpi` dosyasını kurun.
-
-## Dil ekleme
-
-1. `locales/en.json` dosyasını `locales/<kod>.json` olarak kopyalayın ve değerleri çevirin. `{n}` yer tutucusunu koruyun.
-2. Dili `addon/pane.js` dosyasındaki `languageNames` listesine ekleyin.
-3. `node build.cjs` komutunu çalıştırın; eksik bir anahtar varsa derleme hata vererek durur.
+1. `material/` klasörünün yanında yeni bir klasör oluşturun, örneğin `classic/`.
+2. Ona ayrı bir eklenti kimliği, `build.cjs` ve README verin. En hızlı başlangıç `material/` klasörünü kopyalamaktır.
+3. Yeni görünümü yukarıdaki tabloya ekleyin.
 
 ## Lisans
 
-Thunderskins [MIT Lisansı](LICENSE) ile dağıtılır. Material simgeleri Google Material Symbols'tan uyarlanmıştır ve Apache 2.0 lisansı altındadır: [themes/material/icons/NOTICE.md](themes/material/icons/NOTICE.md).
+[MIT](LICENSE). Bazı görünümler üçüncü taraf dosyalar içerir; ayrıntılar görünüm klasöründeki NOTICE dosyalarındadır.
 
-Thunderskins bağımsız bir projedir; MZLA Technologies veya Google ile bağlantısı yoktur.
+Thunderskins bağımsız bir projedir; MZLA Technologies ile bağlantısı yoktur.

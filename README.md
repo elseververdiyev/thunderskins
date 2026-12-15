@@ -2,79 +2,35 @@
 
 # Thunderskins
 
-Design themes and inbox tools for Thunderbird, in one add-on. The first theme is **Material**; more styles will follow.
+A collection of design skins for Thunderbird. Each skin is a separate add-on in its own folder, with its own README and release.
 
-![Thunderskins Material theme, light](docs/screenshots/inbox-en.png)
+## Skins
 
-![Thunderskins Material theme, dark](docs/screenshots/dark-en.png)
+| Skin | Description |
+| --- | --- |
+| [**Material**](material/README.md)<br><img src="material/screenshots/inbox-en.png" width="360" alt="Material skin"> | Material Design theme in light and dark mode, with inbox categories, contact photos, message tools and undo send. English, Azerbaijani, Russian, Turkish. |
 
-## Features
-
-- **Material theme** for the mail, calendar, address book, compose and settings windows. It follows Thunderbird's light and dark mode, and the theme button switches it by hand.
-- **Inbox categories**: All, Primary, Promotions, Social and Updates tabs above the message list.
-- **Message tools**: status labels (Urgent, Waiting, Done, Work), pinning, snoozing, a reading view and quick replies with templates.
-- **Contact photos** in the message list.
-- **Undo send and scheduled sending**: a countdown window lets you cancel, pause or schedule an outgoing message.
-- **Four languages**: English, Azerbaijani, Russian and Turkish.
+More skins will be added over time.
 
 ## Install
 
-Requires Thunderbird 162 or newer.
+Download the `.xpi` of a skin from [Releases](https://github.com/elseververdiyev/thunderskins/releases). In Thunderbird open **Add-ons and Themes** (`Ctrl+Shift+A`), click the gear icon, choose **Install Add-on From File…** and restart Thunderbird. Install one skin at a time.
 
-1. Download `Thunderskins.xpi` from the [latest release](../../releases/latest).
-2. In Thunderbird open **Add-ons and Themes** (`Ctrl+Shift+A`), click the gear icon and choose **Install Add-on From File…**.
-3. Select the file, confirm the permissions and restart Thunderbird.
+## Repository layout
 
-If you used Material Mail before, Thunderskins replaces it as an update. Remove the separate *Material Inbox Tabs* and *Material Contact Photos* add-ons, and remove the theme import from `userChrome.css` if you added one.
-
-## Language
-
-The add-on uses Thunderbird's language by default. To change it, open the 🌐 menu in the message list header, pick a language and restart Thunderbird. Thunderbird's own menus keep Thunderbird's language.
-
-## Build from source
-
-Requires Node.js 22.2 or newer; there are no dependencies to install.
-
-```sh
-node build.cjs            # builds dist/Thunderskins.xpi with the Material theme
-node build.cjs <theme>    # builds with themes/<theme>/
+```
+material/     Material skin: add-on code, theme, translations, tests, screenshots
+LICENSE       MIT License for the whole repository
 ```
 
-The build checks that every language file has the same keys and that the add-on scripts load together.
+## Add a skin
 
-Tests run a simulated Thunderbird pane in Chromium through [`playwright-core`](https://www.npmjs.com/package/playwright-core):
-
-```sh
-node build.cjs
-node tests/pane.test.cjs   # pane, categories, reading view, compose
-node tests/send.test.cjs   # undo send and scheduling
-```
-
-If `playwright-core` is installed elsewhere, set `PLAYWRIGHT_PATH` to its folder.
-
-## Project layout
-
-| Path | Contents |
-| --- | --- |
-| `addon/` | Add-on code: manifest, background scripts, Experiment APIs |
-| `themes/material/` | Material theme stylesheets and icons |
-| `locales/` | Interface strings: `en`, `az`, `ru`, `tr` |
-| `tests/` | Simulation tests |
-| `docs/screenshots/` | Images used in this README |
-
-## Add a theme
-
-1. Create `themes/<name>/index.css`. It can `@import` other files from the same folder and use icons from `themes/<name>/icons/` as `url("icons/<file>.svg")`.
-2. Run `node build.cjs <name>` and install `dist/Thunderskins.xpi`.
-
-## Add a language
-
-1. Copy `locales/en.json` to `locales/<code>.json` and translate the values. Keep the `{n}` placeholder.
-2. Add the language to `languageNames` in `addon/pane.js`.
-3. Run `node build.cjs`; it stops with an error if a key is missing.
+1. Create a new folder next to `material/`, for example `classic/`.
+2. Give it its own add-on ID, `build.cjs` and README. Copying `material/` is the quickest start.
+3. Link it in the table above.
 
 ## License
 
-Thunderskins is released under the [MIT License](LICENSE). The Material icons are adapted from Google Material Symbols under the Apache License 2.0; see [themes/material/icons/NOTICE.md](themes/material/icons/NOTICE.md).
+[MIT](LICENSE). Some skins include third-party assets; see the notice files inside each skin folder.
 
-Thunderskins is an independent project and is not affiliated with MZLA Technologies or Google.
+Thunderskins is an independent project and is not affiliated with MZLA Technologies.

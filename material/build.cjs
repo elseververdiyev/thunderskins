@@ -1,11 +1,10 @@
-// Builds dist/Thunderskins.xpi. Node 22.2+ (built-in crc32), no dependencies.
-// Usage: node build.cjs [theme]   (default theme: material, from themes/<theme>/)
+// Builds dist/Thunderskins-Material.xpi. Node 22.2+ (built-in crc32), no dependencies.
+// Usage: node build.cjs
 const fs=require("node:fs"), z=require("node:zlib"), vm=require("node:vm"), assert=require("node:assert/strict");
 const path=require("node:path");
 process.chdir(__dirname);
 const read=f=>fs.readFileSync(f,"utf8").replace(/\r\n/g,"\n");
-const themeName=process.argv[2]||"material", themeDir="themes/"+themeName+"/";
-assert(fs.existsSync(themeDir+"index.css"),"Unknown theme: "+themeName);
+const themeDir="theme/";
 
 // Locales: every language must have the same keys as English.
 const languages=fs.readdirSync("locales").map(f=>f.replace(/\.json$/,""));
@@ -33,19 +32,19 @@ for(const name of fs.readdirSync("addon")){
 // so a top-level const/let declared in two of them stops the second from loading.
 new vm.Script(["pane.js","categories.js","photos.js"].map(f=>files[f]).join("\n;\n"),{filename:"experiments"});
 
-// Theme: inline the @imports and point icons at resource://thunderskins/ (registered in pane.js),
+// Theme: inline the @imports and point icons at resource://thunderskins-material/ (registered in pane.js),
 // then scope it to Thunderbird's windows.
 const theme=read(themeDir+"index.css")
  .replace(/@import url\("([\w-]+\.css)"\);/g,(_,file)=>read(themeDir+file))
  .replace(/url\("icons\/([\w-]+\.svg)"\)/g,(_,name)=>{
   files["icons/"+name]=read(themeDir+"icons/"+name);
-  return 'url("resource://thunderskins/icons/'+name+'")';
+  return 'url("resource://thunderskins-material/icons/'+name+'")';
  });
 assert(!/@import|file:\/\/|url\("icons\//.test(theme));
 files["theme.css"]='@-moz-document url-prefix("chrome://messenger/"), url-prefix("chrome://calendar/"), url("about:3pane"), url("about:message"), url-prefix("about:addressbook"), url-prefix("about:preferences"), url-prefix("about:accountsettings") {\n'+
  '@media (forced-colors: none) and (prefers-contrast: no-preference) {\n'+theme+'\n}\n}\n'+
  (fs.existsSync(themeDir+"content.css")?read(themeDir+"content.css"):"");
-files["LICENSE"]=read("LICENSE");
+files["LICENSE"]=read("../LICENSE");
 for(const name of ["NOTICE.md","LICENSE.txt"]){
  if(fs.existsSync(themeDir+"icons/"+name))files["icons/"+name]=read(themeDir+"icons/"+name);
 }
@@ -77,4 +76,4 @@ function zip(name,entries){
   u16(parts.length),u16(parts.length),u32(central.length),u32(offset),u16(0)]));
  console.log("dist/"+name,parts.length,"files");
 }
-zip("Thunderskins.xpi",files);
+zip("Thunderskins-Material.xpi",files);

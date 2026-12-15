@@ -2,10 +2,10 @@ var {ExtensionCommon}=ChromeUtils.importESModule("resource://gre/modules/Extensi
 var {MailServices}=ChromeUtils.importESModule("resource:///modules/MailServices.sys.mjs");
 var materialPane=class extends ExtensionCommon.ExtensionAPI {
  onStartup(){
-  // Icons are served from resource://thunderskins/ because Gecko applies context-fill/stroke
+  // Icons are served from resource://thunderskins-material/ because Gecko applies context-fill/stroke
   // only to SVGs from chrome:, resource: and similar trusted URLs, not to data: URIs.
   Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler)
-   .setSubstitution("thunderskins",this.extension.rootURI);
+   .setSubstitution("thunderskins-material",this.extension.rootURI);
   const sheets=Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
   this.sheet=Services.io.newURI(this.extension.rootURI.resolve("theme.css"));
   if(!sheets.sheetRegistered(this.sheet,sheets.USER_SHEET))sheets.loadAndRegisterSheet(this.sheet,sheets.USER_SHEET);
@@ -13,7 +13,7 @@ var materialPane=class extends ExtensionCommon.ExtensionAPI {
  onShutdown(){
   const sheets=Cc["@mozilla.org/content/style-sheet-service;1"].getService(Ci.nsIStyleSheetService);
   if(this.sheet&&sheets.sheetRegistered(this.sheet,sheets.USER_SHEET))sheets.unregisterSheet(this.sheet,sheets.USER_SHEET);
-  Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler).setSubstitution("thunderskins",null);
+  Services.io.getProtocolHandler("resource").QueryInterface(Ci.nsIResProtocolHandler).setSubstitution("thunderskins-material",null);
  }
  getAPI(context){
   const ext=context.extension;
