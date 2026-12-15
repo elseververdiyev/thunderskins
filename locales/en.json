@@ -70,7 +70,7 @@
   "choose": "Choose a sender and recipient",
   "file": "＋ File",
   "addFile": "Attach file",
-  "error": "Material Mail connection failed",
+  "error": "Thunderskins connection failed",
   "language": "Language",
   "auto": "Automatic",
   "restart": "Restart Thunderbird to apply the language.",

@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
-  "name": "Material Mail",
+  "name": "Thunderskins",
   "description": "__MSG_description__",
-  "version": "3.0.2",
+  "version": "3.1.0",
   "browser_specific_settings": {
     "gecko": {
       "id": "material-mail@local.invalid",

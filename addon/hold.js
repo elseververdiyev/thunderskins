@@ -4,7 +4,7 @@ let lang=browser.i18n.getUILanguage().split("-")[0],latest;
 const t=key=>(mmStrings[lang]||mmStrings.en)[key];
 function localize(){
  document.documentElement.lang=mmStrings[lang]?lang:"en";
- document.title="Material Mail · "+t("pending");
+ document.title="Thunderskins · "+t("pending");
  for(const id of ["keep","plan","undo"])el(id).textContent=t(id);
  el("later").textContent=t("schedule");
  el("timer").textContent=t("pending");
