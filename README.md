@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero.png" alt="Thunderskins: design skins for Thunderbird" width="100%">
+  <img src="material/screenshots/hero.png" alt="Thunderskins: design skins for Thunderbird" width="100%">
 </p>
 
 <p align="center">
@@ -77,9 +77,7 @@ Download the new `.xpi` and install it the same way. Thunderbird replaces the ol
 
 | Path | Contents |
 |---|---|
-| [`material/`](material/) | Material skin: add-on code, theme, translations, tests, screenshots |
-| `docs/images/` | Images for this README |
-| `scripts/readme-art.cjs` | Draws the README images from the screenshots (Playwright) |
+| [`material/`](material/) | Material skin: add-on code, theme, translations, tests, screenshots, README images |
 | `LICENSE` | MIT License for the whole repository |
 
 ## Add a skin

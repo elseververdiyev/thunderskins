@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero-az.png" alt="Thunderskins: Thunderbird üçün dizayn skinləri" width="100%">
+  <img src="material/screenshots/hero-az.png" alt="Thunderskins: Thunderbird üçün dizayn skinləri" width="100%">
 </p>
 
 <p align="center">
@@ -78,8 +78,6 @@ Yeni `.xpi` faylını yüklə və eyni qaydada quraşdır. Thunderbird köhnə v
 | Yol | Nə var |
 |---|---|
 | [`material/`](material/) | Material skini: əlavənin kodu, tema, tərcümələr, testlər, ekran görüntüləri |
-| `docs/images/` | Bu README üçün şəkillər |
-| `scripts/readme-art.cjs` | README şəkillərini ekran görüntülərindən hazırlayır (Playwright) |
 | `LICENSE` | Bütün repozitoriya üçün MIT lisenziyası |
 
 ## Yeni skin əlavə etmək

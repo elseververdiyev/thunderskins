@@ -107,7 +107,7 @@ node tests/send.test.cjs   # gönderimi geri alma ve zamanlama
 | `theme/` | Material temasının stil dosyaları ve simgeleri |
 | `locales/` | Arayüz metinleri: `en`, `az`, `ru`, `tr` |
 | `tests/` | Benzetim testleri |
-| `screenshots/` | Thunderbird ekran görüntüleri ve bunlardan [`../scripts/readme-art.cjs`](../scripts/readme-art.cjs) ile hazırlanan README görselleri |
+| `screenshots/` | Thunderbird ekran görüntüleri ve bunlardan [`readme-art.cjs`](readme-art.cjs) ile hazırlanan README görselleri |
 </details>
 
 ## Dil ekleme

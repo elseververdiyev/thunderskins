@@ -107,7 +107,7 @@ node tests/send.test.cjs   # отмена и отложенная отправк
 | `theme/` | Стили и иконки темы Material |
 | `locales/` | Строки интерфейса: `en`, `az`, `ru`, `tr` |
 | `tests/` | Тесты-симуляции |
-| `screenshots/` | Скриншоты Thunderbird и изображения README, которые из них делает [`../scripts/readme-art.cjs`](../scripts/readme-art.cjs) |
+| `screenshots/` | Скриншоты Thunderbird и изображения README, которые из них делает [`readme-art.cjs`](readme-art.cjs) |
 </details>
 
 ## Добавить язык

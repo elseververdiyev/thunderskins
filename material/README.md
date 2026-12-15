@@ -107,7 +107,7 @@ If `playwright-core` is installed elsewhere, set `PLAYWRIGHT_PATH` to its folder
 | `theme/` | Material theme stylesheets and icons |
 | `locales/` | Interface strings: `en`, `az`, `ru`, `tr` |
 | `tests/` | Simulation tests |
-| `screenshots/` | Thunderbird screenshots and the framed README images made from them by [`../scripts/readme-art.cjs`](../scripts/readme-art.cjs) |
+| `screenshots/` | Thunderbird screenshots and the framed README images made from them by [`readme-art.cjs`](readme-art.cjs) |
 </details>
 
 ## Add a language

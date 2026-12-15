@@ -1,13 +1,13 @@
 // README images: hero banners (one per language), framed screenshots and the language strip.
-//   node scripts/readme-art.cjs
+//   node material/readme-art.cjs
 // Drawn from HTML in Chromium with Playwright. The app images are the real screenshots
-// in material/screenshots/; this script only crops, frames and places them.
+// in screenshots/; this script only crops, frames and places them.
 const { chromium } = require(process.env.PLAYWRIGHT_PATH || "playwright");
 const fs = require("node:fs");
 const path = require("node:path");
 
 const ROOT = path.join(__dirname, "..");
-const SHOTS = path.join(ROOT, "material", "screenshots");
+const SHOTS = path.join(__dirname, "screenshots");
 const img = file => "data:image/png;base64," + fs.readFileSync(path.join(SHOTS, file)).toString("base64");
 const SHOT_W = 1782, SHOT_H = 1020;
 
@@ -114,7 +114,7 @@ ${LANGS.map(([name, file]) => `<div class="row"><div class="name">${name}</div><
     console.log(path.relative(ROOT, out));
   };
   for (const [lang, text] of Object.entries(HERO_TEXT)) {
-    await shoot(hero(text), path.join(ROOT, "docs", "images", lang === "en" ? "hero.png" : `hero-${lang}.png`));
+    await shoot(hero(text), path.join(SHOTS, lang === "en" ? "hero.png" : `hero-${lang}.png`));
   }
   await shoot(framed("inbox-en.png", false), path.join(SHOTS, "framed-light.png"));
   await shoot(framed("dark-en.png", true), path.join(SHOTS, "framed-dark.png"));

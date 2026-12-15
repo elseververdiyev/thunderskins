@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/hero-ru.png" alt="Thunderskins: скины для Thunderbird" width="100%">
+  <img src="material/screenshots/hero-ru.png" alt="Thunderskins: скины для Thunderbird" width="100%">
 </p>
 
 <p align="center">
@@ -78,8 +78,6 @@
 | Путь | Содержимое |
 |---|---|
 | [`material/`](material/) | Скин Material: код дополнения, тема, переводы, тесты, скриншоты |
-| `docs/images/` | Изображения для этого README |
-| `scripts/readme-art.cjs` | Готовит изображения README из скриншотов (Playwright) |
 | `LICENSE` | Лицензия MIT для всего репозитория |
 
 ## Добавить скин

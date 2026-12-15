@@ -107,7 +107,7 @@ node tests/send.test.cjs   # göndərməni geri alma və planlaşdırma
 | `theme/` | Material temasının üslub faylları və ikonları |
 | `locales/` | İnterfeys mətnləri: `en`, `az`, `ru`, `tr` |
 | `tests/` | Simulyasiya testləri |
-| `screenshots/` | Thunderbird ekran görüntüləri və onlardan [`../scripts/readme-art.cjs`](../scripts/readme-art.cjs) ilə hazırlanan README şəkilləri |
+| `screenshots/` | Thunderbird ekran görüntüləri və onlardan [`readme-art.cjs`](readme-art.cjs) ilə hazırlanan README şəkilləri |
 </details>
 
 ## Yeni dil əlavə etmək
